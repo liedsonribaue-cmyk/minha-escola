@@ -1,0 +1,10 @@
+{
+  "name": "Minha Escola",
+  "short_name": "Minha Escola",
+  "description": "Organiza os teus estudos e acompanha o teu progresso.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7ff",
+  "theme_color": "#2563eb",
+  "orientation": "portrait"
+}

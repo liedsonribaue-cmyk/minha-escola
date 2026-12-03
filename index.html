@@ -1,0 +1,1400 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<link rel="manifest" href="./manifest.json">
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha Escola</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f1f5fb;
+    font-family: Arial, sans-serif;
+    padding: 15px;
+    margin: 0;
+    color: #334155;
+}
+
+.app {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 850px;
+    margin: auto;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.cabecalho {
+    background: linear-gradient(135deg, #102f5e, #3478c9, #5596e8);
+    color: white;
+    padding: 30px 22px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 22px rgba(23,59,112,0.20);
+}
+
+.cabecalho h1 {
+    margin: 0;
+    font-size: 27px;
+    text-align: center;
+}
+
+.cabecalho p {
+    text-align: center;
+    color: #e5efff;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+h2, h3 {
+    letter-spacing: 0.3px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-size: 17px;
+}
+
+.boas-vindas {
+    background: linear-gradient(135deg, #dce9ff, #ffffff);
+    padding: 24px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #d5e3fa;
+    border-left: 6px solid #2457a7;
+    box-shadow: 0 6px 18px rgba(36,87,167,0.10);
+}
+
+.boas-vindas h2 {
+    color: #173f7a;
+    margin-top: 0;
+    font-size: 23px;
+}
+
+.boas-vindas p {
+    font-size: 15px;
+    color: #475569;
+    line-height: 1.7;
+}
+
+.mensagem-estudo {
+    background: white;
+    padding: 13px;
+    border-radius: 12px;
+    margin-top: 15px;
+    border: 1px solid #dbeafe;
+    color: #2457a7;
+}
+
+.painel {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+    border: 1px solid #e2e8f0;
+}
+
+.painel h2 {
+    color: #2457a7;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+    color: #334155;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    margin-bottom: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: white;
+    font-size: 15px;
+    color: #334155;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #3478c9;
+    box-shadow: 0 0 0 3px rgba(52,120,201,0.15);
+}
+
+button {
+    padding: 11px 16px;
+    background: linear-gradient(135deg, #2457a7, #3478c9);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 3px 7px rgba(0,0,0,0.12);
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.botoes-tarefa {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.resumo-cartoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cartao-resumo {
+    background: linear-gradient(145deg, #ffffff, #f4f8ff);
+    padding: 18px 8px;
+    border-radius: 18px;
+    border: 1px solid #dbe7f5;
+    box-shadow: 0 5px 14px rgba(36,87,167,0.09);
+    text-align: center;
+    min-width: 0;
+}
+
+.cartao-resumo .icone {
+    font-size: 27px;
+}
+
+.cartao-resumo p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 9px 0;
+}
+
+.cartao-resumo h3 {
+    font-size: 25px;
+    color: #2457a7;
+    margin: 6px 0;
+}
+
+.progresso {
+    background: linear-gradient(145deg, #ffffff, #f1f6ff);
+    padding: 20px;
+    border-radius: 18px;
+    margin-top: 20px;
+    border: 1px solid #dbe7f5;
+}
+
+.progresso h3 {
+    color: #173f7a;
+}
+
+.barra-fundo {
+    width: 100%;
+    height: 20px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#barraProgresso {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #2457a7, #38a1ed);
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+#percentagem {
+    text-align: center;
+    font-weight: bold;
+    color: #2457a7;
+    margin-top: 12px;
+}
+
+.notificacoes {
+    background: linear-gradient(145deg, #ffffff, #f5f8ff);
+    padding: 20px;
+    border-radius: 18px;
+    margin-top: 20px;
+    border: 1px solid #dbe7f5;
+    border-left: 6px solid #3478c9;
+}
+
+.notificacoes h2 {
+    color: #173f7a;
+}
+
+#listaNotificacoes {
+    background: #edf3fc;
+    padding: 14px;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+#listaNotificacoes p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.atrasado {
+    color: red !important;
+    font-weight: bold;
+}
+
+.proximo {
+    color: #d97706 !important;
+    font-weight: bold;
+}
+
+#lista {
+    padding-left: 0;
+    list-style: none;
+}
+
+#lista li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+#lista li span {
+    flex: 1;
+    min-width: 130px;
+}
+
+#lista li small {
+    flex-basis: 100%;
+    color: #555;
+    font-size: 13px;
+}
+
+#lista li button {
+    padding: 9px 12px;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.feito {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.prioridade-alta {
+    color: red;
+    font-weight: bold;
+}
+
+.prioridade-media {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.prioridade-baixa {
+    color: green;
+    font-weight: bold;
+}
+
+.calendario {
+    background: linear-gradient(145deg, #ffffff, #f5f8ff);
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 20px;
+    border: 1px solid #dbe7f5;
+}
+
+.calendario h2 {
+    color: #173f7a;
+    text-align: center;
+}
+
+.mes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.mes h3 {
+    color: #2457a7;
+    text-align: center;
+}
+
+.dias-semana, .dias-calendario {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    text-align: center;
+}
+
+.dias-semana span {
+    font-weight: bold;
+    padding: 8px 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.dia {
+    padding: 10px 2px;
+    background: #f1f5fb;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.dia.hoje {
+    background: #2457a7;
+    color: white;
+    font-weight: bold;
+}
+
+.dia.tem-tarefa {
+    border: 2px solid #f59e0b;
+    font-weight: bold;
+}
+
+.dia.selecionado {
+    outline: 2px solid #2457a7;
+}
+
+.grafico-disciplina {
+    margin-top: 20px;
+}
+
+.grafico-disciplina p {
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 6px;
+}
+
+.grafico-fundo, .progresso-fundo {
+    width: 100%;
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.grafico-fundo div {
+    height: 100%;
+    background: linear-gradient(90deg, #2457a7, #4b9bea);
+    border-radius: 20px;
+}
+
+.progresso-item {
+    background: #f8fafc;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+}
+
+.progresso-preenchido {
+    height: 100%;
+    background: #22c55e;
+    border-radius: 20px;
+}
+
+#tarefasDoDia {
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 8px;
+    }
+
+    .app {
+        padding: 12px;
+    }
+
+    .cabecalho {
+        padding: 22px 14px;
+    }
+
+    .cabecalho h1 {
+        font-size: 23px;
+    }
+
+    .painel {
+        padding: 15px;
+    }
+
+    .resumo-cartoes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .cartao-resumo {
+        padding: 13px 3px;
+    }
+
+    .cartao-resumo .icone {
+        font-size: 23px;
+    }
+
+    .cartao-resumo p {
+        font-size: 11px;
+    }
+
+    .cartao-resumo h3 {
+        font-size: 21px;
+    }
+
+    #lista li {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    #lista li span {
+        min-width: 100%;
+    }
+
+    #lista li button {
+        flex: 1;
+    }
+
+    .dia {
+        padding: 9px 1px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="cabecalho">
+    <h1>📚 Minha Escola</h1>
+    <p>Organiza os teus estudos. Alcança os teus objetivos.</p>
+</header>
+
+<div class="boas-vindas">
+    <h2 id="saudacao">Olá, estudante! 👋</h2>
+    <p>Bem-vindo à tua área de organização escolar.</p>
+    <p>📚 Cada tarefa concluída é mais um passo em direção aos teus objetivos.</p>
+    <div class="mensagem-estudo">
+        <strong>🎯 O teu sucesso começa com organização!</strong>
+    </div>
+</div>
+
+<!-- Perfil -->
+<div class="painel perfil-estudante">
+    <h2>👤 Meu perfil</h2>
+
+    <label for="nomeEstudante">Nome do estudante:</label>
+    <input type="text" id="nomeEstudante" placeholder="Escreve o teu nome">
+
+    <label for="escola">Escola:</label>
+    <input type="text" id="escola" placeholder="Nome da escola">
+
+    <label for="classe">Classe:</label>
+    <input type="text" id="classe" placeholder="Ex.: 11ª classe">
+
+    <label for="turma">Turma:</label>
+    <input type="text" id="turma" placeholder="Ex.: B1/1">
+
+    <label for="anoLetivo">Ano letivo:</label>
+    <input type="number" id="anoLetivo" placeholder="Ex.: 2026">
+
+    <button onclick="guardarPerfil()">Guardar perfil</button>
+</div>
+
+<!-- Adicionar tarefas -->
+<div class="painel">
+    <h2>📝 Nova tarefa</h2>
+
+    <label for="tarefa">Nome da tarefa:</label>
+    <input type="text" id="tarefa" placeholder="Escreve uma tarefa">
+
+    <label for="data">Data de entrega:</label>
+    <input type="date" id="data">
+
+    <label for="disciplina">Disciplina:</label>
+    <select id="disciplina">
+        <option value="Matemática">Matemática</option>
+        <option value="Física">Física</option>
+        <option value="Química">Química</option>
+        <option value="Português">Português</option>
+        <option value="Geografia">Geografia</option>
+    </select>
+
+    <label for="prioridade">Prioridade:</label>
+    <select id="prioridade">
+        <option value="Alta">Alta</option>
+        <option value="Média" selected>Média</option>
+        <option value="Baixa">Baixa</option>
+    </select>
+
+    <button onclick="adicionar()">Adicionar tarefa</button>
+</div>
+
+<!-- Resumo -->
+<div class="painel">
+    <h2>📊 Resumo dos estudos</h2>
+
+    <div class="resumo-cartoes">
+        <div class="cartao-resumo">
+            <span class="icone">📚</span>
+            <p>Total de tarefas</p>
+            <h3 id="total">0</h3>
+        </div>
+
+        <div class="cartao-resumo">
+            <span class="icone">✅</span>
+            <p>Concluídas</p>
+            <h3 id="concluidas">0</h3>
+        </div>
+
+        <div class="cartao-resumo">
+            <span class="icone">⏳</span>
+            <p>Pendentes</p>
+            <h3 id="pendentes">0</h3>
+        </div>
+    </div>
+
+    <div class="progresso">
+        <h3>Meu progresso escolar</h3>
+        <div class="barra-fundo">
+            <div id="barraProgresso"></div>
+        </div>
+        <p id="percentagem">0% concluído</p>
+    </div>
+</div>
+
+<!-- Notificações -->
+<div class="painel notificacoes">
+    <h2>🔔 Notificações</h2>
+    <p>🔴 Tarefas atrasadas: <span id="qtdAtrasadas">0</span></p>
+    <p>🟠 Entregas para hoje: <span id="qtdHoje">0</span></p>
+    <p>🔵 Entregas próximas: <span id="qtdProximas">0</span></p>
+
+    <div id="listaNotificacoes">
+        Não tens notificações.
+    </div>
+</div>
+
+<!-- Estatísticas -->
+<div class="painel">
+    <h2>📊 Estatísticas por disciplina</h2>
+
+    <p>Matemática: <strong id="estatMatematica">0</strong> tarefas</p>
+    <p>Física: <strong id="estatFisica">0</strong> tarefas</p>
+    <p>Química: <strong id="estatQuimica">0</strong> tarefas</p>
+    <p>Português: <strong id="estatPortugues">0</strong> tarefas</p>
+    <p>Geografia: <strong id="estatGeografia">0</strong> tarefas</p>
+
+    <h3>Gráfico de tarefas</h3>
+
+    <div class="grafico-disciplina">
+        <p>Matemática</p>
+        <div class="grafico-fundo"><div id="barraMatematica"></div></div>
+
+        <p>Física</p>
+        <div class="grafico-fundo"><div id="barraFisica"></div></div>
+
+        <p>Química</p>
+        <div class="grafico-fundo"><div id="barraQuimica"></div></div>
+
+        <p>Português</p>
+        <div class="grafico-fundo"><div id="barraPortugues"></div></div>
+
+        <p>Geografia</p>
+        <div class="grafico-fundo"><div id="barraGeografia"></div></div>
+    </div>
+
+    <h3>Progresso por disciplina</h3>
+    <div id="progressoDisciplinas"></div>
+</div>
+
+<!-- Desempenho -->
+<div class="painel">
+    <h2>🏆 Meu desempenho</h2>
+    <h3 id="nivelDesempenho">Ainda sem avaliação</h3>
+    <p id="mensagemDesempenho">
+        Adiciona e conclui tarefas para acompanhar o teu desempenho.
+    </p>
+</div>
+
+<!-- Conquistas -->
+<div class="painel">
+    <h2>🏅 Minhas conquistas</h2>
+    <div id="listaConquistas">
+        <p>Ainda não desbloqueaste medalhas.</p>
+    </div>
+</div>
+
+<!-- Backup -->
+<div class="painel" id="painelBackup">
+    <h2>🔐 Segurança dos meus dados</h2>
+    <p>Guarda uma cópia dos teus dados ou recupera uma cópia anterior.</p>
+
+    <button onclick="criarBackup()">📥 Criar backup</button>
+
+    <br><br>
+
+    <input type="file" id="ficheiroBackup"
+        accept=".json,application/json">
+
+    <button onclick="restaurarBackup()">♻️ Restaurar backup</button>
+</div>
+
+<!-- Calendário -->
+<div class="calendario">
+    <h2>Calendário escolar 📅</h2>
+
+    <div class="mes">
+        <button onclick="mudarMes(-1)">❮</button>
+        <h3 id="nomeMes"></h3>
+        <button onclick="mudarMes(1)">❯</button>
+    </div>
+
+    <div class="dias-semana">
+        <span>Seg</span>
+        <span>Ter</span>
+        <span>Qua</span>
+        <span>Qui</span>
+        <span>Sex</span>
+        <span>Sáb</span>
+        <span>Dom</span>
+    </div>
+
+    <div id="diasCalendario" class="dias-calendario"></div>
+
+    <div id="tarefasDoDia">
+        Escolhe um dia para consultar as tarefas.
+    </div>
+</div>
+
+<!-- Filtros -->
+<div class="painel">
+    <h2>📋 Minhas tarefas</h2>
+
+    <label for="filtro">Filtrar por disciplina:</label>
+    <select id="filtro" onchange="mostrar()">
+        <option value="Todas">Todas as disciplinas</option>
+        <option value="Matemática">Matemática</option>
+        <option value="Física">Física</option>
+        <option value="Química">Química</option>
+        <option value="Português">Português</option>
+        <option value="Geografia">Geografia</option>
+    </select>
+
+    <label for="filtroEstado">Estado das tarefas:</label>
+    <select id="filtroEstado" onchange="mostrar()">
+        <option value="Todas">Todas as tarefas</option>
+        <option value="Pendentes">Pendentes</option>
+        <option value="Concluídas">Concluídas</option>
+    </select>
+
+    <ul id="lista"></ul>
+</div>
+
+</div>
+
+<script>
+
+// Dados guardados
+let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+/* Guardar tarefas */
+function guardar() {
+    localStorage.setItem("tarefas", JSON.stringify(tarefas));
+}
+
+/* Atualizar resumo */
+function atualizarResumo() {
+    let total = tarefas.length;
+
+    let concluidas = tarefas.filter(function(tarefa) {
+        return tarefa.feito;
+    }).length;
+
+    let pendentes = total - concluidas;
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("concluidas").textContent = concluidas;
+    document.getElementById("pendentes").textContent = pendentes;
+
+    let percentagem = total === 0 ? 0 :
+        Math.round((concluidas / total) * 100);
+
+    document.getElementById("barraProgresso").style.width =
+        percentagem + "%";
+
+    document.getElementById("percentagem").textContent =
+        percentagem + "% concluído";
+}
+
+/* Mostrar tarefas */
+function mostrar() {
+    let lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    let filtro = document.getElementById("filtro").value;
+    let filtroEstado = document.getElementById("filtroEstado").value;
+
+    tarefas.sort(function(a, b) {
+        let ordem = { Alta: 1, Média: 2, Baixa: 3 };
+
+        let prioridadeA = ordem[a.prioridade || "Média"];
+        let prioridadeB = ordem[b.prioridade || "Média"];
+
+        if (prioridadeA !== prioridadeB) {
+            return prioridadeA - prioridadeB;
+        }
+
+        if (!a.data && !b.data) return 0;
+        if (!a.data) return 1;
+        if (!b.data) return -1;
+
+        return a.data.localeCompare(b.data);
+    });
+
+    atualizarResumo();
+    atualizarNotificacoes();
+    atualizarEstatisticas();
+    atualizarProgressoDisciplinas();
+    atualizarDesempenho();
+    atualizarConquistas();
+
+    tarefas.forEach(function(tarefa, indice) {
+
+        if (filtro !== "Todas" && tarefa.disciplina !== filtro) return;
+        if (filtroEstado === "Pendentes" && tarefa.feito) return;
+        if (filtroEstado === "Concluídas" && !tarefa.feito) return;
+
+        let item = document.createElement("li");
+
+        let caixa = document.createElement("input");
+        caixa.type = "checkbox";
+        caixa.checked = !!tarefa.feito;
+        caixa.style.width = "auto";
+        caixa.style.margin = "0";
+
+        let nome = document.createElement("span");
+        nome.textContent =
+            (tarefa.disciplina || "Sem disciplina") +
+            " — " + tarefa.texto;
+
+        let nivel = document.createElement("span");
+        nivel.textContent = "Prioridade: " + (tarefa.prioridade || "Média");
+        nivel.className =
+            tarefa.prioridade === "Alta" ? "prioridade-alta" :
+            tarefa.prioridade === "Baixa" ? "prioridade-baixa" :
+            "prioridade-media";
+
+        let prazo = document.createElement("small");
+
+        if (tarefa.data) {
+            prazo.textContent = "Entrega: " + tarefa.data;
+        } else {
+            prazo.textContent = "Sem data definida";
+        }
+
+        if (tarefa.data && !tarefa.feito) {
+            let hoje = new Date();
+            hoje.setHours(0, 0, 0, 0);
+
+            let entrega = new Date(tarefa.data + "T00:00:00");
+
+            let diferenca = Math.ceil(
+                (entrega - hoje) / (1000 * 60 * 60 * 24)
+            );
+
+            if (diferenca < 0) {
+                prazo.textContent += " — Prazo ultrapassado!";
+                prazo.classList.add("atrasado");
+            } else if (diferenca <= 2) {
+                prazo.textContent += " — Atenção: prazo próximo!";
+                prazo.classList.add("proximo");
+            }
+        }
+
+        if (tarefa.feito) {
+            nome.classList.add("feito");
+        }
+
+        caixa.onchange = function() {
+            tarefas[indice].feito = caixa.checked;
+            guardar();
+            mostrar();
+            desenharCalendario();
+        };
+
+        let editar = document.createElement("button");
+        editar.textContent = "Editar";
+
+        editar.onclick = function() {
+            let novoTexto = prompt("Novo nome da tarefa:", tarefa.texto);
+
+            if (novoTexto === null) return;
+
+            novoTexto = novoTexto.trim();
+
+            if (novoTexto === "") {
+                alert("O nome não pode ficar vazio!");
+                return;
+            }
+
+            let novaData = prompt(
+                "Nova data (AAAA-MM-DD):",
+                tarefa.data || ""
+            );
+
+            if (novaData === null) return;
+
+            tarefa.texto = novoTexto;
+            tarefa.data = novaData;
+
+            guardar();
+            mostrar();
+            desenharCalendario();
+        };
+
+        let apagar = document.createElement("button");
+        apagar.textContent = "Apagar";
+
+        apagar.onclick = function() {
+            if (!confirm("Queres apagar esta tarefa?")) return;
+
+            tarefas.splice(indice, 1);
+            guardar();
+            mostrar();
+            desenharCalendario();
+        };
+
+        item.appendChild(caixa);
+        item.appendChild(nome);
+        item.appendChild(nivel);
+        item.appendChild(prazo);
+        item.appendChild(editar);
+        item.appendChild(apagar);
+
+        lista.appendChild(item);
+    });
+}
+
+/* Adicionar tarefa */
+function adicionar() {
+    let campo = document.getElementById("tarefa");
+    let texto = campo.value.trim();
+
+    let data = document.getElementById("data").value;
+    let disciplina = document.getElementById("disciplina").value;
+    let prioridade = document.getElementById("prioridade").value;
+
+    if (texto === "") {
+        alert("Escreve uma tarefa!");
+        return;
+    }
+
+    tarefas.push({
+        texto: texto,
+        disciplina: disciplina,
+        data: data,
+        prioridade: prioridade,
+        feito: false
+    });
+
+    guardar();
+
+    campo.value = "";
+    document.getElementById("data").value = "";
+
+    mostrar();
+    desenharCalendario();
+}
+
+/* Notificações */
+function atualizarNotificacoes() {
+    let hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+
+    let atrasadas = [];
+    let paraHoje = [];
+    let proximas = [];
+
+    tarefas.forEach(function(tarefa) {
+        if (tarefa.feito || !tarefa.data) return;
+
+        let dataTarefa = new Date(tarefa.data + "T00:00:00");
+
+        let diferenca = Math.round(
+            (dataTarefa - hoje) / (1000 * 60 * 60 * 24)
+        );
+
+        if (diferenca < 0) atrasadas.push(tarefa);
+        else if (diferenca === 0) paraHoje.push(tarefa);
+        else if (diferenca <= 2) proximas.push(tarefa);
+    });
+
+    document.getElementById("qtdAtrasadas").textContent = atrasadas.length;
+    document.getElementById("qtdHoje").textContent = paraHoje.length;
+    document.getElementById("qtdProximas").textContent = proximas.length;
+
+    let lista = document.getElementById("listaNotificacoes");
+    lista.innerHTML = "";
+
+    let grupos = [
+        { nome: "🔴 Atrasadas", tarefas: atrasadas },
+        { nome: "🟠 Para hoje", tarefas: paraHoje },
+        { nome: "🔵 Próximas", tarefas: proximas }
+    ];
+
+    let encontrou = false;
+
+    grupos.forEach(function(grupo) {
+        grupo.tarefas.forEach(function(tarefa) {
+            encontrou = true;
+
+            let p = document.createElement("p");
+            p.textContent = grupo.nome + ": " +
+                tarefa.disciplina + " - " + tarefa.texto;
+
+            lista.appendChild(p);
+        });
+    });
+
+    if (!encontrou) {
+        lista.textContent = "Não tens notificações.";
+    }
+}
+
+/* Calendário */
+let dataCalendario = new Date();
+let diaSelecionado = null;
+
+function desenharCalendario() {
+    let ano = dataCalendario.getFullYear();
+    let mes = dataCalendario.getMonth();
+
+    let nomeMes = document.getElementById("nomeMes");
+    let diasCalendario = document.getElementById("diasCalendario");
+
+    nomeMes.textContent = new Date(ano, mes).toLocaleDateString(
+        "pt-PT",
+        { month: "long", year: "numeric" }
+    );
+
+    diasCalendario.innerHTML = "";
+
+    let primeiroDia = new Date(ano, mes, 1).getDay();
+    let totalDias = new Date(ano, mes + 1, 0).getDate();
+
+    let inicio = (primeiroDia + 6) % 7;
+
+    for (let i = 0; i < inicio; i++) {
+        let vazio = document.createElement("div");
+        diasCalendario.appendChild(vazio);
+    }
+
+    for (let dia = 1; dia <= totalDias; dia++) {
+        let botao = document.createElement("div");
+        botao.className = "dia";
+        botao.textContent = dia;
+
+        let dataCompleta =
+            ano + "-" +
+            String(mes + 1).padStart(2, "0") + "-" +
+            String(dia).padStart(2, "0");
+
+        let hoje = new Date();
+
+        if (
+            dia === hoje.getDate() &&
+            mes === hoje.getMonth() &&
+            ano === hoje.getFullYear()
+        ) {
+            botao.classList.add("hoje");
+        }
+
+        if (tarefas.some(function(tarefa) {
+            return tarefa.data === dataCompleta;
+        })) {
+            botao.classList.add("tem-tarefa");
+        }
+
+        if (diaSelecionado === dataCompleta) {
+            botao.classList.add("selecionado");
+        }
+
+        botao.onclick = function() {
+            diaSelecionado = dataCompleta;
+            mostrarTarefasDoDia(dataCompleta);
+            desenharCalendario();
+        };
+
+        diasCalendario.appendChild(botao);
+    }
+}
+
+function mudarMes(direcao) {
+    dataCalendario.setMonth(dataCalendario.getMonth() + direcao);
+    desenharCalendario();
+}
+
+function mostrarTarefasDoDia(data) {
+    let area = document.getElementById("tarefasDoDia");
+
+    let encontradas = tarefas.filter(function(tarefa) {
+        return tarefa.data === data;
+    });
+
+    area.innerHTML = "";
+
+    let titulo = document.createElement("strong");
+    titulo.textContent = "Tarefas de " + data + ":";
+    area.appendChild(titulo);
+
+    if (encontradas.length === 0) {
+        let p = document.createElement("p");
+        p.textContent = "Não tens tarefas para este dia.";
+        area.appendChild(p);
+        return;
+    }
+
+    encontradas.forEach(function(tarefa) {
+        let p = document.createElement("p");
+        p.textContent = tarefa.disciplina + " — " + tarefa.texto;
+        area.appendChild(p);
+    });
+}
+
+/* Estatísticas */
+function atualizarEstatisticas() {
+    let contagens = {
+        "Matemática": 0,
+        "Física": 0,
+        "Química": 0,
+        "Português": 0,
+        "Geografia": 0
+    };
+
+    tarefas.forEach(function(tarefa) {
+        if (contagens[tarefa.disciplina] !== undefined) {
+            contagens[tarefa.disciplina]++;
+        }
+    });
+
+    document.getElementById("estatMatematica").textContent = contagens["Matemática"];
+    document.getElementById("estatFisica").textContent = contagens["Física"];
+    document.getElementById("estatQuimica").textContent = contagens["Química"];
+    document.getElementById("estatPortugues").textContent = contagens["Português"];
+    document.getElementById("estatGeografia").textContent = contagens["Geografia"];
+
+    let maior = Math.max(...Object.values(contagens), 1);
+
+    document.getElementById("barraMatematica").style.width =
+        (contagens["Matemática"] / maior * 100) + "%";
+
+    document.getElementById("barraFisica").style.width =
+        (contagens["Física"] / maior * 100) + "%";
+
+    document.getElementById("barraQuimica").style.width =
+        (contagens["Química"] / maior * 100) + "%";
+
+    document.getElementById("barraPortugues").style.width =
+        (contagens["Português"] / maior * 100) + "%";
+
+    document.getElementById("barraGeografia").style.width =
+        (contagens["Geografia"] / maior * 100) + "%";
+}
+
+/* Progresso por disciplina */
+function atualizarProgressoDisciplinas() {
+    let disciplinas = [
+        "Matemática", "Física", "Química", "Português", "Geografia"
+    ];
+
+    let painel = document.getElementById("progressoDisciplinas");
+    painel.innerHTML = "";
+
+    disciplinas.forEach(function(disciplina) {
+        let total = 0;
+        let concluidas = 0;
+
+        tarefas.forEach(function(tarefa) {
+            if (tarefa.disciplina === disciplina) {
+                total++;
+                if (tarefa.feito) concluidas++;
+            }
+        });
+
+        let pendentes = total - concluidas;
+
+        let percentagem = total === 0 ? 0 :
+            Math.round((concluidas / total) * 100);
+
+        let item = document.createElement("div");
+        item.className = "progresso-item";
+
+        let nome = document.createElement("p");
+        nome.innerHTML = "<strong>" + disciplina + "</strong>";
+
+        let resumo = document.createElement("p");
+        resumo.textContent =
+            "Concluídas: " + concluidas + " | Pendentes: " + pendentes;
+
+        let fundo = document.createElement("div");
+        fundo.className = "progresso-fundo";
+
+        let preenchido = document.createElement("div");
+        preenchido.className = "progresso-preenchido";
+        preenchido.style.width = percentagem + "%";
+
+        fundo.appendChild(preenchido);
+
+        let percentagemTexto = document.createElement("p");
+        percentagemTexto.textContent = percentagem + "% concluído";
+
+        item.appendChild(nome);
+        item.appendChild(resumo);
+        item.appendChild(fundo);
+        item.appendChild(percentagemTexto);
+
+        painel.appendChild(item);
+    });
+}
+
+/* Desempenho */
+function atualizarDesempenho() {
+    let total = tarefas.length;
+
+    let concluidas = tarefas.filter(function(tarefa) {
+        return tarefa.feito;
+    }).length;
+
+    let percentagem = total === 0 ? 0 :
+        (concluidas / total) * 100;
+
+    let nivel = document.getElementById("nivelDesempenho");
+    let mensagem = document.getElementById("mensagemDesempenho");
+
+    if (total === 0) {
+        nivel.textContent = "Ainda sem avaliação";
+        mensagem.textContent = "Adiciona tarefas para começar.";
+    } else if (percentagem < 40) {
+        nivel.textContent = "🌱 Iniciante";
+        mensagem.textContent = "Continua a trabalhar nas tuas tarefas!";
+    } else if (percentagem < 70) {
+        nivel.textContent = "📈 Em progresso";
+        mensagem.textContent = "Estás a evoluir. Continua assim!";
+    } else if (percentagem < 100) {
+        nivel.textContent = "⭐ Bom desempenho";
+        mensagem.textContent = "Estás perto de concluir tudo.";
+    } else {
+        nivel.textContent = "🏆 Excelente";
+        mensagem.textContent = "Parabéns! Concluíste todas as tuas tarefas!";
+    }
+}
+
+/* Conquistas */
+function atualizarConquistas() {
+    let concluidas = tarefas.filter(function(tarefa) {
+        return tarefa.feito;
+    }).length;
+
+    let conquistas = [];
+
+    if (concluidas >= 1) conquistas.push("🥉 Primeira tarefa concluída");
+    if (concluidas >= 5) conquistas.push("🥈 5 tarefas concluídas");
+    if (concluidas >= 10) conquistas.push("🥇 10 tarefas concluídas");
+
+    if (tarefas.length > 0 && concluidas === tarefas.length) {
+        conquistas.push("🏆 Todas as tarefas concluídas");
+    }
+
+    let painel = document.getElementById("listaConquistas");
+    painel.innerHTML = "";
+
+    if (conquistas.length === 0) {
+        painel.textContent = "Ainda não desbloqueaste medalhas.";
+    } else {
+        conquistas.forEach(function(conquista) {
+            let p = document.createElement("p");
+            p.textContent = conquista;
+            painel.appendChild(p);
+        });
+    }
+}
+
+/* Backup */
+function criarBackup() {
+    let dados = {};
+
+    for (let i = 0; i < localStorage.length; i++) {
+        let chave = localStorage.key(i);
+        let valor = localStorage.getItem(chave);
+
+        try {
+            dados[chave] = JSON.parse(valor);
+        } catch (erro) {
+            dados[chave] = valor;
+        }
+    }
+
+    let backup = {
+        app: "Minha Escola",
+        versao: 2,
+        data: new Date().toLocaleString(),
+        dados: dados
+    };
+
+    let conteudo = JSON.stringify(backup, null, 2);
+
+    let area = document.getElementById("areaBackup");
+
+    if (!area) {
+        area = document.createElement("textarea");
+        area.id = "areaBackup";
+        area.rows = 10;
+        area.style.width = "100%";
+        area.style.marginTop = "15px";
+
+        document.getElementById("painelBackup").appendChild(area);
+    }
+
+    area.value = conteudo;
+    area.style.display = "block";
+    area.select();
+
+    alert("Novo backup preparado! Copia todo o conteúdo.");
+}
+
+/* Restaurar backup */
+function restaurarBackup() {
+    let ficheiro = document.getElementById("ficheiroBackup").files[0];
+
+    if (!ficheiro) {
+        alert("Seleciona primeiro o ficheiro de backup!");
+        return;
+    }
+
+    let leitor = new FileReader();
+
+    leitor.onload = function(evento) {
+        try {
+            let backup = JSON.parse(evento.target.result);
+
+            if (
+                backup.app !== "Minha Escola" ||
+                !backup.dados ||
+                typeof backup.dados !== "object"
+            ) {
+                alert("Este ficheiro não é um backup válido!");
+                return;
+            }
+
+            let confirmar = confirm(
+                "Restaurar este backup? Os dados atuais poderão ser substituídos."
+            );
+
+            if (!confirmar) return;
+
+            Object.keys(backup.dados).forEach(function(chave) {
+                let valor = backup.dados[chave];
+
+                if (typeof valor === "string") {
+                    localStorage.setItem(chave, valor);
+                } else {
+                    localStorage.setItem(chave, JSON.stringify(valor));
+                }
+            });
+
+            alert("Backup restaurado! A aplicação será atualizada.");
+            location.reload();
+
+        } catch (erro) {
+            alert("Não foi possível ler o backup. Verifica o ficheiro.");
+        }
+    };
+
+    leitor.readAsText(ficheiro);
+}
+
+/* Perfil */
+function guardarPerfil() {
+    let perfil = {
+        nome: document.getElementById("nomeEstudante").value.trim(),
+        escola: document.getElementById("escola").value.trim(),
+        classe: document.getElementById("classe").value.trim(),
+        turma: document.getElementById("turma").value.trim(),
+        ano: document.getElementById("anoLetivo").value
+    };
+
+    if (!perfil.nome || !perfil.escola) {
+        alert("Preenche pelo menos o nome e a escola!");
+        return;
+    }
+
+    localStorage.setItem("perfilEstudante", JSON.stringify(perfil));
+
+    document.getElementById("saudacao").textContent =
+        "Olá, " + perfil.nome + "! 👋";
+
+    alert("Perfil guardado com sucesso!");
+}
+
+function carregarPerfil() {
+    let dados = localStorage.getItem("perfilEstudante");
+
+    if (!dados) return;
+
+    try {
+        let perfil = JSON.parse(dados);
+
+        document.getElementById("nomeEstudante").value = perfil.nome || "";
+        document.getElementById("escola").value = perfil.escola || "";
+        document.getElementById("classe").value = perfil.classe || "";
+        document.getElementById("turma").value = perfil.turma || "";
+        document.getElementById("anoLetivo").value = perfil.ano || "";
+
+        document.getElementById("saudacao").textContent =
+            "Olá, " + (perfil.nome || "estudante") + "! 👋";
+
+    } catch (erro) {
+        console.log("Não foi possível carregar o perfil.");
+    }
+}
+
+/* Iniciar aplicação */
+carregarPerfil();
+mostrar();
+desenharCalendario();
+
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(function() {
+                console.log("Minha Escola está pronta!");
+            })
+            .catch(function(erro) {
+                console.log("Erro:", erro);
+            });
+    });
+}
+</script>
+</body>
+</html>
