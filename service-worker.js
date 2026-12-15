@@ -1,9 +1,12 @@
-const CACHE_NAME = "minha-escola-v1";
+
+const CACHE_NAME = "minha-escola-v2";
 
 const ARQUIVOS = [
     "./",
     "./index.html",
-    "./manifest.json"
+    "./manifest.json",
+    "./minha-escola-icon-192.png",
+    "./minha-escola-icon-512.png"
 ];
 
 self.addEventListener("install", evento => {
