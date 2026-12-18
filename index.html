@@ -859,6 +859,68 @@ function mostrarNotas() {
             </p>
         `;
     });
+
+    // Evolução das notas por trimestre
+    let trimestres = [
+        "1.º Trimestre",
+        "2.º Trimestre",
+        "3.º Trimestre"
+    ];
+
+    let mediasTrimestres = [];
+
+    trimestres.forEach(function(trimestre) {
+        let soma = 0;
+        let quantidade = 0;
+
+        notas.forEach(function(item) {
+            if (item.trimestre === trimestre) {
+                soma += Number(item.nota);
+                quantidade++;
+            }
+        });
+
+        if (quantidade > 0) {
+            mediasTrimestres.push({
+                nome: trimestre,
+                media: soma / quantidade
+            });
+        }
+    });
+
+    lista.innerHTML += `
+        <hr>
+        <h3>📈 Evolução das Notas</h3>
+    `;
+
+    if (mediasTrimestres.length === 0) {
+        lista.innerHTML += "<p>Ainda não existem dados.</p>";
+    } else {
+        mediasTrimestres.forEach(function(item, indice) {
+            lista.innerHTML += `
+                <p>
+                    <strong>${item.nome}:</strong>
+                    ${item.media.toFixed(1)} valores
+                </p>
+            `;
+
+            if (indice > 0) {
+                let anterior = mediasTrimestres[indice - 1].media;
+                let diferenca = item.media - anterior;
+
+                if (diferenca > 0) {
+                    lista.innerHTML +=
+                        `<p>⬆️ Subiste ${diferenca.toFixed(1)} valores.</p>`;
+                } else if (diferenca < 0) {
+                    lista.innerHTML +=
+                        `<p>⬇️ Desceste ${Math.abs(diferenca).toFixed(1)} valores.</p>`;
+                } else {
+                    lista.innerHTML +=
+                        "<p>➡️ Mantiveste a mesma média.</p>";
+                }
+            }
+        });
+    }
 }
 
 
