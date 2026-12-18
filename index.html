@@ -789,7 +789,7 @@ function mostrarNotas() {
     let somaGeral = 0;
     let quantidadeGeral = 0;
 
-    notas.forEach(function(item) {
+    notas.forEach(function(item, indice) {
         let chave = item.disciplina + "|" + item.trimestre;
 
         if (!grupos[chave]) {
@@ -809,9 +809,24 @@ function mostrarNotas() {
         somaGeral += valor;
         quantidadeGeral++;
 
-        lista.innerHTML += `
-            <p>${item.disciplina} — ${valor} valores — ${item.trimestre}</p>
-        `;
+        
+lista.innerHTML += `
+    <div class="painel">
+        <p>
+            <strong>${item.disciplina}</strong> —
+            ${valor} valores — ${item.trimestre}
+        </p>
+
+        <button onclick="editarNota(${indice})">
+            ✏️ Editar
+        </button>
+
+        <button onclick="apagarNota(${indice})">
+            🗑️ Apagar
+        </button>
+    </div>
+`;
+
     });
 
     if (quantidadeGeral === 0) {
