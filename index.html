@@ -684,7 +684,34 @@ button:active {
         Escolhe um dia para consultar as tarefas.
     </div>
 </div>
+<!-- Minhas Notas -->
+<div class="painel">
+    <h2>📝 Minhas Notas</h2>
 
+    <label>Disciplina:</label>
+    <select id="disciplinaNota">
+        <option>Matemática</option>
+        <option>Física</option>
+        <option>Química</option>
+        <option>Português</option>
+        <option>Geografia</option>
+    </select>
+
+    <label>Nota obtida:</label>
+    <input type="number" id="notaObtida"
+           min="0" max="20" placeholder="Ex: 15">
+
+    <label>Trimestre:</label>
+    <select id="trimestreNota">
+        <option>1.º Trimestre</option>
+        <option>2.º Trimestre</option>
+        <option>3.º Trimestre</option>
+    </select>
+
+    <button onclick="adicionarNota()">Guardar nota</button>
+
+    <div id="listaNotas"></div>
+</div>
 <!-- Filtros -->
 <div class="painel">
     <h2>📋 Minhas tarefas</h2>
@@ -720,7 +747,47 @@ let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
 function guardar() {
     localStorage.setItem("tarefas", JSON.stringify(tarefas));
 }
+/* Minhas Notas */
+let notas = JSON.parse(localStorage.getItem("notas")) || [];
 
+function adicionarNota() {
+    let disciplina = document.getElementById("disciplinaNota").value;
+    let campoNota = document.getElementById("notaObtida");
+    let nota = Number(campoNota.value);
+    let trimestre = document.getElementById("trimestreNota").value;
+
+    if (campoNota.value === "") {
+        alert("Escreve uma nota.");
+        return;
+    }
+
+    if (nota < 0 || nota > 20) {
+        alert("A nota deve estar entre 0 e 20.");
+        return;
+    }
+
+    notas.push({
+        disciplina: disciplina,
+        nota: nota,
+        trimestre: trimestre
+    });
+
+    localStorage.setItem("notas", JSON.stringify(notas));
+
+    mostrarNotas();
+    campoNota.value = "";
+}
+
+function mostrarNotas() {
+    let lista = document.getElementById("listaNotas");
+    lista.innerHTML = "";
+
+    notas.forEach(function(item) {
+        lista.innerHTML += `
+            <p>${item.disciplina} — ${item.nota} valores — ${item.trimestre}</p>
+        `;
+    });
+}
 /* Atualizar resumo */
 function atualizarResumo() {
     let total = tarefas.length;
@@ -1380,6 +1447,7 @@ function carregarPerfil() {
 /* Iniciar aplicação */
 carregarPerfil();
 mostrar();
+  mostrarNotas();
 desenharCalendario();
 
 </script>
