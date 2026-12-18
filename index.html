@@ -780,6 +780,7 @@ function adicionarNota() {
 
 
 
+
 function mostrarNotas() {
     let lista = document.getElementById("listaNotas");
     lista.innerHTML = "";
@@ -819,11 +820,31 @@ function mostrarNotas() {
     }
 
     let mediaGeral = somaGeral / quantidadeGeral;
+    let classificacao = "";
+    let mensagem = "";
+
+    if (mediaGeral >= 14) {
+        classificacao = "Bom desempenho";
+        mensagem = "Continua assim! Estás a fazer um bom trabalho.";
+    } else if (mediaGeral >= 10) {
+        classificacao = "Desempenho positivo";
+        mensagem = "Estás no caminho certo. Continua a estudar!";
+    } else {
+        classificacao = "Precisa de melhorar";
+        mensagem = "Não desistas! Com dedicação podes melhorar.";
+    }
 
     lista.innerHTML += `
         <h3>🏆 Boletim Escolar</h3>
+
         <p><strong>Média Geral:</strong>
         ${mediaGeral.toFixed(1)} valores</p>
+
+        <p><strong>Classificação:</strong>
+        ${classificacao}</p>
+
+        <p>${mensagem}</p>
+
         <hr>
         <h3>📊 Médias das disciplinas</h3>
     `;
@@ -839,6 +860,7 @@ function mostrarNotas() {
         `;
     });
 }
+
 
 
 /* Atualizar resumo */
