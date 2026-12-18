@@ -779,13 +779,15 @@ function adicionarNota() {
 }
 
 
+
 function mostrarNotas() {
     let lista = document.getElementById("listaNotas");
     lista.innerHTML = "";
 
     let grupos = {};
+    let somaGeral = 0;
+    let quantidadeGeral = 0;
 
-    // Mostrar todas as notas e agrupá-las
     notas.forEach(function(item) {
         let chave = item.disciplina + "|" + item.trimestre;
 
@@ -798,16 +800,33 @@ function mostrarNotas() {
             };
         }
 
-        grupos[chave].soma += Number(item.nota);
+        let valor = Number(item.nota);
+
+        grupos[chave].soma += valor;
         grupos[chave].quantidade++;
 
+        somaGeral += valor;
+        quantidadeGeral++;
+
         lista.innerHTML += `
-            <p>${item.disciplina} — ${item.nota} valores — ${item.trimestre}</p>
+            <p>${item.disciplina} — ${valor} valores — ${item.trimestre}</p>
         `;
     });
 
-    // Calcular as médias
-    lista.innerHTML += "<h3>📊 Médias das disciplinas</h3>";
+    if (quantidadeGeral === 0) {
+        lista.innerHTML = "<p>Ainda não tens notas registadas.</p>";
+        return;
+    }
+
+    let mediaGeral = somaGeral / quantidadeGeral;
+
+    lista.innerHTML += `
+        <h3>🏆 Boletim Escolar</h3>
+        <p><strong>Média Geral:</strong>
+        ${mediaGeral.toFixed(1)} valores</p>
+        <hr>
+        <h3>📊 Médias das disciplinas</h3>
+    `;
 
     Object.values(grupos).forEach(function(grupo) {
         let media = grupo.soma / grupo.quantidade;
@@ -820,6 +839,7 @@ function mostrarNotas() {
         `;
     });
 }
+
 
 /* Atualizar resumo */
 function atualizarResumo() {
