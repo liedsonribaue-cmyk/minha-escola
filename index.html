@@ -923,6 +923,50 @@ function mostrarNotas() {
     }
 }
 
+function editarNota(indice) {
+    let novaNota = prompt(
+        "Escreve a nova nota (0 a 20):",
+        notas[indice].nota
+    );
+
+    if (novaNota === null || novaNota.trim() === "") {
+        return;
+    }
+
+    let valor = Number(novaNota);
+
+    if (!Number.isFinite(valor) || valor < 0 || valor > 20) {
+        alert("Introduz uma nota válida entre 0 e 20.");
+        return;
+    }
+
+    notas[indice].nota = valor;
+
+    localStorage.setItem("notas", JSON.stringify(notas));
+
+    mostrarNotas();
+
+    alert("Nota atualizada com sucesso!");
+}
+
+function apagarNota(indice) {
+    let confirmar = confirm(
+        "Tens a certeza de que queres apagar esta nota?"
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    notas.splice(indice, 1);
+
+    localStorage.setItem("notas", JSON.stringify(notas));
+
+    mostrarNotas();
+
+    alert("Nota apagada com sucesso!");
+}
+
 
 
 /* Atualizar resumo */
