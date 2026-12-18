@@ -778,16 +778,49 @@ function adicionarNota() {
     campoNota.value = "";
 }
 
+
 function mostrarNotas() {
     let lista = document.getElementById("listaNotas");
     lista.innerHTML = "";
 
+    let grupos = {};
+
+    // Mostrar todas as notas e agrupá-las
     notas.forEach(function(item) {
+        let chave = item.disciplina + "|" + item.trimestre;
+
+        if (!grupos[chave]) {
+            grupos[chave] = {
+                disciplina: item.disciplina,
+                trimestre: item.trimestre,
+                soma: 0,
+                quantidade: 0
+            };
+        }
+
+        grupos[chave].soma += Number(item.nota);
+        grupos[chave].quantidade++;
+
         lista.innerHTML += `
             <p>${item.disciplina} — ${item.nota} valores — ${item.trimestre}</p>
         `;
     });
+
+    // Calcular as médias
+    lista.innerHTML += "<h3>📊 Médias das disciplinas</h3>";
+
+    Object.values(grupos).forEach(function(grupo) {
+        let media = grupo.soma / grupo.quantidade;
+
+        lista.innerHTML += `
+            <p>
+                <strong>${grupo.disciplina} — ${grupo.trimestre}:</strong>
+                ${media.toFixed(1)} valores
+            </p>
+        `;
+    });
 }
+
 /* Atualizar resumo */
 function atualizarResumo() {
     let total = tarefas.length;
