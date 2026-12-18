@@ -358,27 +358,40 @@ button:active {
 
 .calendario {
     background: linear-gradient(145deg, #ffffff, #f5f8ff);
-    padding: 20px;
-    border-radius: 20px;
-    margin-top: 20px;
+    padding: 22px;
+    border-radius: 22px;
+    margin-top: 22px;
     border: 1px solid #dbe7f5;
+    border-top: 5px solid #d6a943;
+    box-shadow: 0 6px 18px rgba(16,43,80,0.08);
 }
 
 .calendario h2 {
-    color: #173f7a;
+    color: #102b50;
     text-align: center;
+    font-size: 21px;
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 20px;
 }
 
 .mes {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
+    padding: 10px;
+    background: #edf3fc;
+    border-radius: 12px;
+    border: 1px solid #dbe7f5;
 }
 
 .mes h3 {
-    color: #2457a7;
+    color: #102b50;
     text-align: center;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
 }
 
 .dias-semana, .dias-calendario {
@@ -389,32 +402,43 @@ button:active {
 }
 
 .dias-semana span {
-    font-weight: bold;
-    padding: 8px 0;
-    color: #64748b;
+    font-weight: 800;
+    padding: 10px 0;
+    color: #102b50;
     font-size: 12px;
+    text-transform: uppercase;
 }
 
 .dia {
-    padding: 10px 2px;
+    padding: 12px 2px;
     background: #f1f5fb;
-    border-radius: 9px;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
     cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
 }
 
 .dia.hoje {
-    background: #2457a7;
+    background: linear-gradient(135deg, #102b50, #3478c9);
     color: white;
-    font-weight: bold;
+    font-weight: 800;
+    border: 2px solid #d6a943;
+    box-shadow: 0 3px 8px rgba(16,43,80,0.18);
 }
 
 .dia.tem-tarefa {
-    border: 2px solid #f59e0b;
-    font-weight: bold;
+    background: #fff4d6;
+    border: 2px solid #d6a943;
+    color: #102b50;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(214,169,67,0.15);
 }
 
 .dia.selecionado {
-    outline: 2px solid #2457a7;
+    outline: 3px solid #102b50;
+    outline-offset: 3px;
+    font-weight: 800;
 }
 
 .grafico-disciplina {
