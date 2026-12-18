@@ -296,31 +296,44 @@ button:active {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    padding: 15px;
-    margin-bottom: 15px;
-    background: linear-gradient(145deg, #ffffff, #f2f6fc);
-    border: 1px solid #e2e8f0;
+    gap: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: linear-gradient(145deg, #ffffff, #f5f8ff);
+    border: 1px solid #dbe7f5;
     border-left: 6px solid #d6a943 !important;
-    border-radius: 14px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    border-radius: 18px;
+    box-shadow: 0 5px 14px rgba(16,43,80,0.09);
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 #lista li span {
     flex: 1;
     min-width: 130px;
+    color: #102b50;
+    font-weight: 600;
+    line-height: 1.5;
 }
 
 #lista li small {
     flex-basis: 100%;
-    color: #555;
+    color: #64748b;
     font-size: 13px;
+    line-height: 1.6;
+    padding-top: 3px;
 }
 
 #lista li button {
-    padding: 9px 12px;
+    padding: 10px 14px;
     font-size: 13px;
     box-shadow: none;
+    border-radius: 10px;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+#lista li button:active {
+    transform: scale(0.96);
+    opacity: 0.85;
 }
 
 .feito {
