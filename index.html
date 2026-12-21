@@ -578,6 +578,86 @@ button:active {
         font-size: 13px;
     }
 }
+ 
+/* Melhorias visuais - Minha Escola */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(circle at top left, rgba(214,169,67,0.10), transparent 28%),
+        #f1f5fb;
+}
+
+.app {
+    max-width: 900px;
+    border: 1px solid #e1e8f2;
+}
+
+.cabecalho {
+    position: relative;
+    overflow: hidden;
+}
+
+.painel,
+.calendario,
+.notificacoes,
+.progresso {
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.painel:hover,
+.calendario:hover,
+.notificacoes:hover,
+.progresso:hover {
+    box-shadow: 0 10px 26px rgba(16,43,80,.12);
+}
+
+button {
+    min-height: 42px;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+button:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 5px 12px rgba(16,43,80,.18);
+}
+
+input,
+select,
+textarea {
+    min-height: 44px;
+}
+
+#lista li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(16,43,80,.12);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 7px;
+    }
+
+    .app {
+        padding: 10px;
+        border-radius: 16px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+ 
 </style>
 </head>
 
