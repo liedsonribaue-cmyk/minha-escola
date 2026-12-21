@@ -814,6 +814,37 @@ button:active {
 
     <div id="listaNotas"></div>
 </div>
+  
+<!-- Metas de Estudo -->
+<div class="painel">
+    <h2>🎯 Minhas Metas de Estudo</h2>
+
+    <label>Tipo de meta:</label>
+    <select id="tipoMeta">
+        <option value="Semanal">Semanal</option>
+        <option value="Mensal">Mensal</option>
+    </select>
+
+    <label>Disciplina:</label>
+    <select id="disciplinaMeta">
+        <option>Matemática</option>
+        <option>Física</option>
+        <option>Química</option>
+        <option>Português</option>
+        <option>Geografia</option>
+    </select>
+
+    <label>O teu objetivo:</label>
+    <input type="text" id="textoMeta"
+           placeholder="Ex: Resolver 10 exercícios">
+
+    <button onclick="adicionarMeta()">
+        ➕ Criar meta
+    </button>
+
+    <div id="listaMetas"></div>
+</div>
+
 <!-- Filtros -->
 <div class="painel">
     <h2>📋 Minhas tarefas</h2>
@@ -1084,7 +1115,139 @@ function apagarNota(indice) {
     alert("Nota apagada com sucesso!");
 }
 
+// ===== METAS DE ESTUDO =====
 
+let metasEstudo = JSON.parse(localStorage.getItem("metasEstudo")) || [];
+
+function guardarMetas() {
+    localStorage.setItem("metasEstudo", JSON.stringify(metasEstudo));
+}
+
+function adicionarMeta() {
+    const tipo = document.getElementById("tipoMeta").value;
+    const disciplina = document.getElementById("disciplinaMeta").value;
+    const campo = document.getElementById("textoMeta");
+    const texto = campo.value.trim();
+
+    if (texto === "") {
+        alert("Escreve o teu objetivo.");
+        return;
+    }
+
+    metasEstudo.push({
+        id: Date.now() + Math.random(),
+        tipo: tipo,
+        disciplina: disciplina,
+        texto: texto,
+        concluida: false
+    });
+
+    guardarMetas();
+    campo.value = "";
+    mostrarMetas();
+}
+
+function alternarMeta(id) {
+    const meta = metasEstudo.find(m => m.id === id);
+
+    if (!meta) return;
+
+    meta.concluida = !meta.concluida;
+
+    guardarMetas();
+    mostrarMetas();
+}
+
+function apagarMeta(id) {
+    if (!confirm("Queres apagar esta meta?")) return;
+
+    metasEstudo = metasEstudo.filter(m => m.id !== id);
+
+    guardarMetas();
+    mostrarMetas();
+}
+
+function mostrarMetas() {
+    const lista = document.getElementById("listaMetas");
+
+    if (!lista) return;
+
+    lista.innerHTML = "";
+
+    if (metasEstudo.length === 0) {
+        lista.textContent = "Ainda não criaste metas.";
+        return;
+    }
+
+    ["Semanal", "Mensal"].forEach(tipo => {
+        const grupo = metasEstudo.filter(m => m.tipo === tipo);
+
+        if (grupo.length === 0) return;
+
+        const concluidas = grupo.filter(m => m.concluida).length;
+        const percentagem = Math.round(
+            (concluidas / grupo.length) * 100
+        );
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = "Metas " + tipo;
+        lista.appendChild(titulo);
+
+        const resumo = document.createElement("p");
+        resumo.textContent =
+            concluidas + " de " + grupo.length +
+            " metas concluídas (" + percentagem + "%)";
+        lista.appendChild(resumo);
+
+        const barra = document.createElement("div");
+        barra.style.background = "#e2eaf5";
+        barra.style.height = "12px";
+        barra.style.borderRadius = "10px";
+        barra.style.overflow = "hidden";
+
+        const progresso = document.createElement("div");
+        progresso.style.width = percentagem + "%";
+        progresso.style.height = "100%";
+        progresso.style.background = "#d6a943";
+
+        barra.appendChild(progresso);
+        lista.appendChild(barra);
+
+        grupo.forEach(meta => {
+            const cartao = document.createElement("div");
+            cartao.style.padding = "12px";
+            cartao.style.marginTop = "10px";
+            cartao.style.borderLeft = "5px solid #d6a943";
+            cartao.style.background = "#f1f5fb";
+            cartao.style.borderRadius = "8px";
+
+            const texto = document.createElement("p");
+            texto.textContent =
+                meta.disciplina + " — " + meta.texto;
+
+            if (meta.concluida) {
+                texto.style.textDecoration = "line-through";
+            }
+
+            const concluir = document.createElement("button");
+            concluir.textContent = meta.concluida
+                ? "↩️ Reabrir"
+                : "✅ Concluir";
+
+            concluir.onclick = () => alternarMeta(meta.id);
+
+            const apagar = document.createElement("button");
+            apagar.textContent = "🗑️ Apagar";
+            apagar.onclick = () => apagarMeta(meta.id);
+
+            cartao.appendChild(texto);
+            cartao.appendChild(concluir);
+            cartao.appendChild(apagar);
+
+            lista.appendChild(cartao);
+        });
+    });
+        }
 
 /* Atualizar resumo */
 function atualizarResumo() {
@@ -1746,6 +1909,7 @@ function carregarPerfil() {
 carregarPerfil();
 mostrar();
   mostrarNotas();
+  mostrarMetas();
 desenharCalendario();
 
 </script>
