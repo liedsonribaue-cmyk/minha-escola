@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "minha-escola-v4";
+const CACHE_NAME = "minha-escola-v5";
 
 const ARQUIVOS = [
     "./",
