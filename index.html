@@ -837,20 +837,41 @@ button:active {
     <label>O teu objetivo:</label>
     <input type="text" id="textoMeta"
            placeholder="Ex: Resolver 10 exercícios">
-<label>Prazo para concluir:</label>
-<input type="date" id="prazoMeta">
+
+    <label>Prazo para concluir:</label>
+    <input type="date" id="prazoMeta">
+
     <button onclick="adicionarMeta()">
         ➕ Criar meta
     </button>
 
     <div id="listaMetas"></div>
 
-<hr>
+    <hr>
 
-<h3>📚 Histórico de Metas</h3>
+    <h3>📚 Histórico de Metas</h3>
 
-<div id="historicoMetas"></div>
+    <div id="estatisticasHistorico"></div>
+
+    <label>Pesquisar meta:</label>
+    <input type="text" id="pesquisaHistorico"
+           placeholder="Escreve o nome da meta..."
+           oninput="mostrarHistoricoMetas()">
+
+    <label>Filtrar por disciplina:</label>
+    <select id="filtroHistoricoDisciplina"
+            onchange="mostrarHistoricoMetas()">
+        <option value="Todas">Todas as disciplinas</option>
+        <option>Matemática</option>
+        <option>Física</option>
+        <option>Química</option>
+        <option>Português</option>
+        <option>Geografia</option>
+    </select>
+
+    <div id="historicoMetas"></div>
 </div>
+
 <!-- Filtros -->
 <div class="painel">
     <h2>📋 Minhas tarefas</h2>
@@ -1125,9 +1146,50 @@ function apagarNota(indice) {
 
 let metasEstudo = JSON.parse(localStorage.getItem("metasEstudo")) || [];
 
+let historicoMetas = JSON.parse(
+    localStorage.getItem("historicoMetas")
+) || [];
+
+if (!Array.isArray(metasEstudo)) metasEstudo = [];
+if (!Array.isArray(historicoMetas)) historicoMetas = [];
+
 function guardarMetas() {
     localStorage.setItem("metasEstudo", JSON.stringify(metasEstudo));
 }
+
+function guardarHistoricoMetas() {
+    localStorage.setItem(
+        "historicoMetas",
+        JSON.stringify(historicoMetas)
+    );
+}
+
+// Recuperar metas já concluídas antes desta atualização.
+// Esta verificação evita criar registos repetidos.
+metasEstudo.filter(meta => meta.concluida).forEach(meta => {
+    const existe = historicoMetas.some(
+        h => h.idMeta === meta.id
+    );
+
+    if (!existe) {
+        historicoMetas.push({
+            idHistorico: String(meta.id) + "-historico",
+            idMeta: meta.id,
+            tipo: meta.tipo || "Semanal",
+            disciplina: meta.disciplina || "",
+            texto: meta.texto || "",
+            prazo: meta.prazo || "",
+            criadaEm: meta.criadaEm || null,
+            dataConclusao:
+                meta.dataConclusao ||
+                meta.criadaEm ||
+                new Date().toISOString()
+        });
+    }
+});
+
+guardarHistoricoMetas();
+
 
 function adicionarMeta() {
     const tipo = document.getElementById("tipoMeta").value;
@@ -1141,21 +1203,25 @@ function adicionarMeta() {
     }
 
     metasEstudo.push({
-    id: Date.now() + Math.random(),
-    tipo: tipo,
-    disciplina: disciplina,
-    texto: texto,
-    prazo: document.getElementById("prazoMeta").value,
-    criadaEm: new Date().toISOString(),
-    dataConclusao: null,
-    concluida: false
-});
+        id: Date.now() + Math.random(),
+        tipo: tipo,
+        disciplina: disciplina,
+        texto: texto,
+        prazo: document.getElementById("prazoMeta").value,
+        criadaEm: new Date().toISOString(),
+        dataConclusao: null,
+        concluida: false
+    });
 
     guardarMetas();
+
     campo.value = "";
-  document.getElementById("prazoMeta").value = "";
+    document.getElementById("prazoMeta").value = "";
+
     mostrarMetas();
+    mostrarHistoricoMetas();
 }
+
 
 function alternarMeta(id) {
     const meta = metasEstudo.find(m => m.id === id);
@@ -1164,23 +1230,54 @@ function alternarMeta(id) {
 
     meta.concluida = !meta.concluida;
 
-meta.dataConclusao = meta.concluida
-    ? new Date().toISOString()
-    : null;
+    if (meta.concluida) {
+        meta.dataConclusao = new Date().toISOString();
+
+        const existe = historicoMetas.some(
+            h => h.idMeta === meta.id
+        );
+
+        if (!existe) {
+            historicoMetas.push({
+                idHistorico: String(meta.id) + "-historico",
+                idMeta: meta.id,
+                tipo: meta.tipo,
+                disciplina: meta.disciplina,
+                texto: meta.texto,
+                prazo: meta.prazo || "",
+                criadaEm: meta.criadaEm || null,
+                dataConclusao: meta.dataConclusao
+            });
+        }
+    } else {
+        meta.dataConclusao = null;
+
+        historicoMetas = historicoMetas.filter(
+            h => h.idMeta !== meta.id
+        );
+    }
 
     guardarMetas();
+    guardarHistoricoMetas();
+
     mostrarMetas();
-  mostrarHistoricoMetas();
+    mostrarHistoricoMetas();
 }
+
 
 function apagarMeta(id) {
     if (!confirm("Queres apagar esta meta?")) return;
 
+    // A meta é retirada da lista ativa,
+    // mas o registo do histórico é preservado.
     metasEstudo = metasEstudo.filter(m => m.id !== id);
 
     guardarMetas();
+
     mostrarMetas();
+    mostrarHistoricoMetas();
 }
+
 
 function mostrarMetas() {
     const lista = document.getElementById("listaMetas");
@@ -1200,6 +1297,7 @@ function mostrarMetas() {
         if (grupo.length === 0) return;
 
         const concluidas = grupo.filter(m => m.concluida).length;
+
         const percentagem = Math.round(
             (concluidas / grupo.length) * 100
         );
@@ -1212,6 +1310,7 @@ function mostrarMetas() {
         resumo.textContent =
             concluidas + " de " + grupo.length +
             " metas concluídas (" + percentagem + "%)";
+
         lista.appendChild(resumo);
 
         const barra = document.createElement("div");
@@ -1230,6 +1329,7 @@ function mostrarMetas() {
 
         grupo.forEach(meta => {
             const cartao = document.createElement("div");
+
             cartao.style.padding = "12px";
             cartao.style.marginTop = "10px";
             cartao.style.borderLeft = "5px solid #d6a943";
@@ -1239,28 +1339,34 @@ function mostrarMetas() {
             const texto = document.createElement("p");
             texto.textContent =
                 meta.disciplina + " — " + meta.texto;
-const prazo = document.createElement("p");
 
-prazo.textContent = meta.prazo
-    ? "📅 Prazo: " + meta.prazo
-    : "📅 Sem prazo definido";
-
-prazo.style.fontSize = "13px";
-cartao.appendChild(prazo);
-
-if (meta.dataConclusao) {
-    const data = document.createElement("p");
-    data.textContent = "✅ Concluída em: " +
-        new Date(meta.dataConclusao).toLocaleDateString("pt-PT");
-
-    data.style.fontSize = "13px";
-    cartao.appendChild(data);
-}
             if (meta.concluida) {
                 texto.style.textDecoration = "line-through";
             }
 
+            const prazo = document.createElement("p");
+
+            prazo.textContent = meta.prazo
+                ? "📅 Prazo: " + meta.prazo
+                : "📅 Sem prazo definido";
+
+            prazo.style.fontSize = "13px";
+            cartao.appendChild(texto);
+            cartao.appendChild(prazo);
+
+            if (meta.dataConclusao) {
+                const data = document.createElement("p");
+
+                data.textContent = "✅ Concluída em: " +
+                    new Date(meta.dataConclusao)
+                        .toLocaleDateString("pt-PT");
+
+                data.style.fontSize = "13px";
+                cartao.appendChild(data);
+            }
+
             const concluir = document.createElement("button");
+
             concluir.textContent = meta.concluida
                 ? "↩️ Reabrir"
                 : "✅ Concluir";
@@ -1271,54 +1377,295 @@ if (meta.dataConclusao) {
             apagar.textContent = "🗑️ Apagar";
             apagar.onclick = () => apagarMeta(meta.id);
 
-            cartao.appendChild(texto);
             cartao.appendChild(concluir);
             cartao.appendChild(apagar);
 
             lista.appendChild(cartao);
         });
     });
+}
+
+
+// ===== FUNÇÕES DO HISTÓRICO =====
+
+function obterInicioSemana(data) {
+    const inicio = new Date(data);
+
+    inicio.setHours(0, 0, 0, 0);
+
+    const dia = (inicio.getDay() + 6) % 7;
+
+    inicio.setDate(inicio.getDate() - dia);
+
+    return inicio;
+}
+
+
+function formatarData(data) {
+    return data.toLocaleDateString("pt-PT");
+}
+
+
+function apagarDoHistorico(idHistorico) {
+    if (!confirm("Queres apagar este registo do histórico?")) {
+        return;
+    }
+
+    const registo = historicoMetas.find(
+        h => h.idHistorico === idHistorico
+    );
+
+    if (registo) {
+        // Se a meta ainda existir na lista ativa,
+        // também será reaberta para não voltar ao histórico.
+        const metaAtiva = metasEstudo.find(
+            m => m.id === registo.idMeta
+        );
+
+        if (metaAtiva) {
+            metaAtiva.concluida = false;
+            metaAtiva.dataConclusao = null;
         }
+    }
+
+    historicoMetas = historicoMetas.filter(
+        h => h.idHistorico !== idHistorico
+    );
+
+    guardarMetas();
+    guardarHistoricoMetas();
+
+    mostrarMetas();
+    mostrarHistoricoMetas();
+}
+
+
 function mostrarHistoricoMetas() {
     const historico = document.getElementById("historicoMetas");
+    const estatisticas = document.getElementById(
+        "estatisticasHistorico"
+    );
 
     if (!historico) return;
 
     historico.innerHTML = "";
 
-    const concluidas = metasEstudo.filter(meta => meta.concluida);
+    const pendentes = metasEstudo.filter(
+        meta => !meta.concluida
+    ).length;
 
-    if (concluidas.length === 0) {
-        historico.textContent = "Ainda não tens metas concluídas.";
+    const totalConsiderado = historicoMetas.length + pendentes;
+
+    const percentagem = totalConsiderado > 0
+        ? Math.round(
+            (historicoMetas.length / totalConsiderado) * 100
+        )
+        : 0;
+
+    if (estatisticas) {
+        estatisticas.innerHTML = "";
+
+        const resumo = document.createElement("p");
+
+        resumo.textContent =
+            "🏆 Metas concluídas: " + historicoMetas.length +
+            " | ⏳ Metas pendentes: " + pendentes;
+
+        estatisticas.appendChild(resumo);
+
+        const taxa = document.createElement("p");
+
+        taxa.textContent =
+            "📊 Taxa de conclusão: " + percentagem + "%";
+
+        estatisticas.appendChild(taxa);
+
+        const barra = document.createElement("div");
+        barra.style.background = "#e2eaf5";
+        barra.style.height = "12px";
+        barra.style.borderRadius = "10px";
+        barra.style.overflow = "hidden";
+
+        const progresso = document.createElement("div");
+        progresso.style.width = percentagem + "%";
+        progresso.style.height = "100%";
+        progresso.style.background = "#2e8b57";
+
+        barra.appendChild(progresso);
+        estatisticas.appendChild(barra);
+    }
+
+    const pesquisa = document.getElementById(
+        "pesquisaHistorico"
+    );
+
+    const filtro = document.getElementById(
+        "filtroHistoricoDisciplina"
+    );
+
+    const termo = pesquisa
+        ? pesquisa.value.trim().toLowerCase()
+        : "";
+
+    const disciplinaSelecionada = filtro
+        ? filtro.value
+        : "Todas";
+
+    const resultados = historicoMetas.filter(meta => {
+        const correspondeTexto =
+            (meta.texto || "").toLowerCase().includes(termo) ||
+            (meta.disciplina || "").toLowerCase().includes(termo);
+
+        const correspondeDisciplina =
+            disciplinaSelecionada === "Todas" ||
+            meta.disciplina === disciplinaSelecionada;
+
+        return correspondeTexto && correspondeDisciplina;
+    });
+
+    if (resultados.length === 0) {
+        historico.textContent = historicoMetas.length === 0
+            ? "Ainda não tens metas concluídas."
+            : "Não foram encontradas metas com esses filtros.";
+
         return;
     }
 
-    concluidas.forEach(meta => {
-        const cartao = document.createElement("div");
+    // Organizar primeiro por mês e depois por semana.
+    const gruposMes = {};
 
-        cartao.style.padding = "12px";
-        cartao.style.marginTop = "10px";
-        cartao.style.background = "#edf5ee";
-        cartao.style.borderLeft = "5px solid #2e8b57";
-        cartao.style.borderRadius = "8px";
-
-        const titulo = document.createElement("p");
-        titulo.textContent = "✅ " + meta.disciplina + " — " + meta.texto;
-
-        const data = document.createElement("p");
-        data.textContent = meta.dataConclusao
-            ? "Concluída em: " +
-              new Date(meta.dataConclusao).toLocaleDateString("pt-PT")
-            : "Data de conclusão não registada.";
-
-        data.style.fontSize = "13px";
-
-        cartao.appendChild(titulo);
-        cartao.appendChild(data);
-
-        historico.appendChild(cartao);
+    resultados.sort((a, b) => {
+        return new Date(b.dataConclusao) -
+               new Date(a.dataConclusao);
     });
-}
+
+    resultados.forEach(meta => {
+        const data = new Date(meta.dataConclusao);
+
+        if (isNaN(data.getTime())) return;
+
+        const ano = data.getFullYear();
+        const mes = String(data.getMonth() + 1).padStart(2, "0");
+        const chaveMes = ano + "-" + mes;
+
+        if (!gruposMes[chaveMes]) {
+            gruposMes[chaveMes] = {
+                data: data,
+                semanas: {}
+            };
+        }
+
+        const inicioSemana = obterInicioSemana(data);
+        const fimSemana = new Date(inicioSemana);
+
+        fimSemana.setDate(fimSemana.getDate() + 6);
+
+        const chaveSemana = formatarData(inicioSemana);
+
+        if (!gruposMes[chaveMes].semanas[chaveSemana]) {
+            gruposMes[chaveMes].semanas[chaveSemana] = {
+                inicio: inicioSemana,
+                fim: fimSemana,
+                metas: []
+            };
+        }
+
+        gruposMes[chaveMes]
+            .semanas[chaveSemana]
+            .metas.push(meta);
+    });
+
+    Object.keys(gruposMes)
+        .sort((a, b) => b.localeCompare(a))
+        .forEach(chaveMes => {
+            const grupoMes = gruposMes[chaveMes];
+
+            const tituloMes = document.createElement("h3");
+
+            tituloMes.textContent =
+                "📅 " + grupoMes.data.toLocaleDateString(
+                    "pt-PT",
+                    { month: "long", year: "numeric" }
+                );
+
+            historico.appendChild(tituloMes);
+
+            Object.keys(grupoMes.semanas)
+                .sort((a, b) => {
+                    return grupoMes.semanas[b].inicio -
+                           grupoMes.semanas[a].inicio;
+                })
+                .forEach(chaveSemana => {
+                    const semana =
+                        grupoMes.semanas[chaveSemana];
+
+                    const tituloSemana =
+                        document.createElement("h4");
+
+                    tituloSemana.textContent =
+                        "Semana de " +
+                        formatarData(semana.inicio) +
+                        " a " +
+                        formatarData(semana.fim);
+
+                    historico.appendChild(tituloSemana);
+
+                    semana.metas.forEach(meta => {
+                        const cartao =
+                            document.createElement("div");
+
+                        cartao.style.padding = "12px";
+                        cartao.style.marginTop = "10px";
+                        cartao.style.background = "#edf5ee";
+                        cartao.style.borderLeft =
+                            "5px solid #2e8b57";
+                        cartao.style.borderRadius = "8px";
+
+                        const titulo =
+                            document.createElement("p");
+
+                        titulo.textContent =
+                            "✅ " + meta.disciplina +
+                            " — " + meta.texto;
+
+                        const data =
+                            document.createElement("p");
+
+                        data.textContent =
+                            "Concluída em: " +
+                            formatarData(
+                                new Date(meta.dataConclusao)
+                            );
+
+                        data.style.fontSize = "13px";
+
+                        const tipo =
+                            document.createElement("p");
+
+                        tipo.textContent =
+                            "Tipo: " + (meta.tipo || "Não definido");
+
+                        tipo.style.fontSize = "13px";
+
+                        const apagar =
+                            document.createElement("button");
+
+                        apagar.textContent =
+                            "🗑️ Apagar do histórico";
+
+                        apagar.onclick = () =>
+                            apagarDoHistorico(meta.idHistorico);
+
+                        cartao.appendChild(titulo);
+                        cartao.appendChild(data);
+                        cartao.appendChild(tipo);
+                        cartao.appendChild(apagar);
+
+                        historico.appendChild(cartao);
+                    });
+                });
+        });
+              }
 /* Atualizar resumo */
 function atualizarResumo() {
     let total = tarefas.length;
