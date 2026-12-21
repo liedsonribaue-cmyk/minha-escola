@@ -837,7 +837,8 @@ button:active {
     <label>O teu objetivo:</label>
     <input type="text" id="textoMeta"
            placeholder="Ex: Resolver 10 exercícios">
-
+<label>Prazo para concluir:</label>
+<input type="date" id="prazoMeta">
     <button onclick="adicionarMeta()">
         ➕ Criar meta
     </button>
@@ -1135,15 +1136,19 @@ function adicionarMeta() {
     }
 
     metasEstudo.push({
-        id: Date.now() + Math.random(),
-        tipo: tipo,
-        disciplina: disciplina,
-        texto: texto,
-        concluida: false
-    });
+    id: Date.now() + Math.random(),
+    tipo: tipo,
+    disciplina: disciplina,
+    texto: texto,
+    prazo: document.getElementById("prazoMeta").value,
+    criadaEm: new Date().toISOString(),
+    dataConclusao: null,
+    concluida: false
+});
 
     guardarMetas();
     campo.value = "";
+  document.getElementById("prazoMeta").value = "";
     mostrarMetas();
 }
 
@@ -1153,6 +1158,10 @@ function alternarMeta(id) {
     if (!meta) return;
 
     meta.concluida = !meta.concluida;
+
+meta.dataConclusao = meta.concluida
+    ? new Date().toISOString()
+    : null;
 
     guardarMetas();
     mostrarMetas();
@@ -1224,7 +1233,23 @@ function mostrarMetas() {
             const texto = document.createElement("p");
             texto.textContent =
                 meta.disciplina + " — " + meta.texto;
+const prazo = document.createElement("p");
 
+prazo.textContent = meta.prazo
+    ? "📅 Prazo: " + meta.prazo
+    : "📅 Sem prazo definido";
+
+prazo.style.fontSize = "13px";
+cartao.appendChild(prazo);
+
+if (meta.dataConclusao) {
+    const data = document.createElement("p");
+    data.textContent = "✅ Concluída em: " +
+        new Date(meta.dataConclusao).toLocaleDateString("pt-PT");
+
+    data.style.fontSize = "13px";
+    cartao.appendChild(data);
+}
             if (meta.concluida) {
                 texto.style.textDecoration = "line-through";
             }
