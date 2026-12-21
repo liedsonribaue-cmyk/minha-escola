@@ -1971,9 +1971,22 @@ function enviarAvisoSistema(notificacao) {
 }
 
 
+
 // Registar uma notificação
 function registarNotificacao(tipo, item, situacao) {
     let chave = tipo + "-" + item.id + "-" + situacao.codigo;
+
+    let ignoradas = [];
+
+    try {
+        ignoradas = JSON.parse(
+            localStorage.getItem("notificacoesIgnoradas")
+        ) || [];
+    } catch (erro) {
+        ignoradas = [];
+    }
+
+    if (ignoradas.includes(chave)) return;
 
     let existe = notificacoesApp.some(
         n => n.id === chave
@@ -1995,6 +2008,7 @@ function registarNotificacao(tipo, item, situacao) {
     guardarNotificacoes();
     enviarAvisoSistema(notificacao);
 }
+
 
 
 // Atualizar notificações
@@ -2153,15 +2167,36 @@ function marcarTodasComoLidas() {
 }
 
 
+  
 // Apagar notificação
 function apagarNotificacao(id) {
     if (!confirm("Queres apagar esta notificação?")) return;
+
+    let ignoradas = [];
+
+    try {
+        ignoradas = JSON.parse(
+            localStorage.getItem("notificacoesIgnoradas")
+        ) || [];
+    } catch (erro) {
+        ignoradas = [];
+    }
+
+    if (!ignoradas.includes(id)) {
+        ignoradas.push(id);
+    }
+
+    localStorage.setItem(
+        "notificacoesIgnoradas",
+        JSON.stringify(ignoradas)
+    );
 
     notificacoesApp = notificacoesApp.filter(n => n.id !== id);
 
     guardarNotificacoes();
     atualizarNotificacoes();
 }
+
 
 
 // Ativar avisos no telemóvel
@@ -2491,7 +2526,8 @@ function criarBackup() {
     alert("Novo backup preparado! Copia todo o conteúdo.");
 }
 
-/* Restaurar backup */
+
+// Restaurar backup com segurança
 function restaurarBackup() {
     let ficheiro = document.getElementById("ficheiroBackup").files[0];
 
@@ -2507,12 +2543,38 @@ function restaurarBackup() {
             let backup = JSON.parse(evento.target.result);
 
             if (
+                !backup ||
                 backup.app !== "Minha Escola" ||
                 !backup.dados ||
-                typeof backup.dados !== "object"
+                typeof backup.dados !== "object" ||
+                Array.isArray(backup.dados)
             ) {
                 alert("Este ficheiro não é um backup válido!");
                 return;
+            }
+
+            let listas = [
+                "tarefas",
+                "notas",
+                "metasEstudo",
+                "historicoMetas",
+                "notificacoesMinhaEscola",
+                "notificacoesIgnoradas"
+            ];
+
+            for (let chave of listas) {
+                if (chave in backup.dados) {
+                    let valor = backup.dados[chave];
+
+                    if (typeof valor === "string") {
+                        valor = JSON.parse(valor);
+                    }
+
+                    if (!Array.isArray(valor)) {
+                        alert("O backup contém dados inválidos: " + chave);
+                        return;
+                    }
+                }
             }
 
             let confirmar = confirm(
@@ -2521,26 +2583,45 @@ function restaurarBackup() {
 
             if (!confirmar) return;
 
-            Object.keys(backup.dados).forEach(function(chave) {
-                let valor = backup.dados[chave];
+            let estadoAnterior = {};
 
-                if (typeof valor === "string") {
-                    localStorage.setItem(chave, valor);
-                } else {
-                    localStorage.setItem(chave, JSON.stringify(valor));
-                }
-            });
+            for (let i = 0; i < localStorage.length; i++) {
+                let chave = localStorage.key(i);
+                estadoAnterior[chave] = localStorage.getItem(chave);
+            }
+
+            try {
+                Object.keys(backup.dados).forEach(function(chave) {
+                    let valor = backup.dados[chave];
+
+                    if (typeof valor === "string") {
+                        localStorage.setItem(chave, valor);
+                    } else {
+                        localStorage.setItem(chave, JSON.stringify(valor));
+                    }
+                });
+
+            } catch (erro) {
+                localStorage.clear();
+
+                Object.keys(estadoAnterior).forEach(function(chave) {
+                    localStorage.setItem(chave, estadoAnterior[chave]);
+                });
+
+                throw erro;
+            }
 
             alert("Backup restaurado! A aplicação será atualizada.");
             location.reload();
 
         } catch (erro) {
-            alert("Não foi possível ler o backup. Verifica o ficheiro.");
+            alert("Não foi possível restaurar o backup. Verifica o ficheiro.");
         }
     };
 
     leitor.readAsText(ficheiro);
 }
+
 
 /* Perfil */
 function guardarPerfil() {
