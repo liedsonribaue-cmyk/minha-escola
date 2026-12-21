@@ -686,9 +686,32 @@ button:active {
 <!-- Notificações -->
 <div class="painel notificacoes">
     <h2>🔔 Notificações</h2>
-    <p>🔴 Tarefas atrasadas: <span id="qtdAtrasadas">0</span></p>
-    <p>🟠 Entregas para hoje: <span id="qtdHoje">0</span></p>
-    <p>🔵 Entregas próximas: <span id="qtdProximas">0</span></p>
+
+    <p>🔴 Itens atrasados:
+        <strong id="qtdAtrasadas">0</strong>
+    </p>
+
+    <p>🟠 Itens para hoje:
+        <strong id="qtdHoje">0</strong>
+    </p>
+
+    <p>🔵 Itens próximos:
+        <strong id="qtdProximas">0</strong>
+    </p>
+
+    <p>📩 Não lidas:
+        <strong id="qtdNaoLidas">0</strong>
+    </p>
+
+    <button onclick="pedirPermissaoNotificacoes()">
+        🔔 Ativar avisos no telemóvel
+    </button>
+
+    <button onclick="marcarTodasComoLidas()">
+        ✅ Marcar todas como lidas
+    </button>
+
+    <p id="estadoPermissaoNotificacoes"></p>
 
     <div id="listaNotificacoes">
         Não tens notificações.
@@ -1870,60 +1893,302 @@ function adicionar() {
     desenharCalendario();
 }
 
-/* Notificações */
-function atualizarNotificacoes() {
+/* ===== SISTEMA DE NOTIFICAÇÕES ===== */
+
+let notificacoesApp = [];
+
+try {
+    notificacoesApp = JSON.parse(
+        localStorage.getItem("notificacoesMinhaEscola")
+    ) || [];
+} catch (erro) {
+    notificacoesApp = [];
+}
+
+if (!Array.isArray(notificacoesApp)) {
+    notificacoesApp = [];
+}
+
+function guardarNotificacoes() {
+    localStorage.setItem(
+        "notificacoesMinhaEscola",
+        JSON.stringify(notificacoesApp)
+    );
+}
+
+function classificarPrazo(data) {
+    if (!data) return null;
+
+    let prazo = new Date(data + "T00:00:00");
+
+    if (isNaN(prazo.getTime())) return null;
+
     let hoje = new Date();
     hoje.setHours(0, 0, 0, 0);
 
-    let atrasadas = [];
-    let paraHoje = [];
-    let proximas = [];
+    let diferenca = Math.round(
+        (prazo - hoje) / 86400000
+    );
 
-    tarefas.forEach(function(tarefa) {
-        if (tarefa.feito || !tarefa.data) return;
+    if (diferenca < 0) {
+        return { codigo: "atrasada", nome: "🔴 Atrasada" };
+    }
 
-        let dataTarefa = new Date(tarefa.data + "T00:00:00");
+    if (diferenca === 0) {
+        return { codigo: "hoje", nome: "🟠 Para hoje" };
+    }
 
-        let diferenca = Math.round(
-            (dataTarefa - hoje) / (1000 * 60 * 60 * 24)
-        );
+    if (diferenca <= 3) {
+        return { codigo: "proxima", nome: "🔵 Próxima" };
+    }
 
-        if (diferenca < 0) atrasadas.push(tarefa);
-        else if (diferenca === 0) paraHoje.push(tarefa);
-        else if (diferenca <= 2) proximas.push(tarefa);
-    });
+    return null;
+}
 
-    document.getElementById("qtdAtrasadas").textContent = atrasadas.length;
-    document.getElementById("qtdHoje").textContent = paraHoje.length;
-    document.getElementById("qtdProximas").textContent = proximas.length;
 
-    let lista = document.getElementById("listaNotificacoes");
-    lista.innerHTML = "";
+// Avisos do telemóvel
+function enviarAvisoSistema(notificacao) {
+    if (
+        !("Notification" in window) ||
+        Notification.permission !== "granted" ||
+        localStorage.getItem("avisosSistemaAtivos") !== "sim"
+    ) return;
 
-    let grupos = [
-        { nome: "🔴 Atrasadas", tarefas: atrasadas },
-        { nome: "🟠 Para hoje", tarefas: paraHoje },
-        { nome: "🔵 Próximas", tarefas: proximas }
-    ];
-
-    let encontrou = false;
-
-    grupos.forEach(function(grupo) {
-        grupo.tarefas.forEach(function(tarefa) {
-            encontrou = true;
-
-            let p = document.createElement("p");
-            p.textContent = grupo.nome + ": " +
-                tarefa.disciplina + " - " + tarefa.texto;
-
-            lista.appendChild(p);
+    if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.ready.then(registro => {
+            registro.showNotification(
+                notificacao.titulo,
+                {
+                    body: notificacao.mensagem,
+                    icon: "./minha-escola-icon-192.png",
+                    tag: notificacao.id
+                }
+            );
+        }).catch(erro => {
+            console.log("Aviso não disponível:", erro);
         });
-    });
-
-    if (!encontrou) {
-        lista.textContent = "Não tens notificações.";
     }
 }
+
+
+// Registar uma notificação
+function registarNotificacao(tipo, item, situacao) {
+    let chave = tipo + "-" + item.id + "-" + situacao.codigo;
+
+    let existe = notificacoesApp.some(
+        n => n.id === chave
+    );
+
+    if (existe) return;
+
+    let notificacao = {
+        id: chave,
+        titulo: situacao.nome + ": " + item.disciplina,
+        mensagem: item.texto + " — Prazo: " + item.data,
+        criadaEm: new Date().toISOString(),
+        lida: false,
+        origem: tipo
+    };
+
+    notificacoesApp.push(notificacao);
+
+    guardarNotificacoes();
+    enviarAvisoSistema(notificacao);
+}
+
+
+// Atualizar notificações
+function atualizarNotificacoes() {
+    let atrasadas = 0;
+    let paraHoje = 0;
+    let proximas = 0;
+    let alterouTarefas = false;
+
+    // Criar identificadores para tarefas antigas
+    tarefas.forEach((tarefa, indice) => {
+        if (!tarefa.id) {
+            tarefa.id = "tarefa-" + Date.now() + "-" + indice;
+            alterouTarefas = true;
+        }
+    });
+
+    if (alterouTarefas) guardar();
+
+    // Verificar tarefas
+    tarefas.forEach(tarefa => {
+        if (tarefa.feito || !tarefa.data) return;
+
+        let situacao = classificarPrazo(tarefa.data);
+        if (!situacao) return;
+
+        if (situacao.codigo === "atrasada") atrasadas++;
+        if (situacao.codigo === "hoje") paraHoje++;
+        if (situacao.codigo === "proxima") proximas++;
+
+        registarNotificacao("tarefa", {
+            id: tarefa.id,
+            texto: tarefa.texto,
+            disciplina: tarefa.disciplina || "Tarefa",
+            data: tarefa.data
+        }, situacao);
+    });
+
+    // Verificar metas
+    metasEstudo.forEach(meta => {
+        if (meta.concluida || !meta.prazo) return;
+
+        let situacao = classificarPrazo(meta.prazo);
+        if (!situacao) return;
+
+        if (situacao.codigo === "atrasada") atrasadas++;
+        if (situacao.codigo === "hoje") paraHoje++;
+        if (situacao.codigo === "proxima") proximas++;
+
+        registarNotificacao("meta", {
+            id: meta.id,
+            texto: meta.texto,
+            disciplina: meta.disciplina || "Meta",
+            data: meta.prazo
+        }, situacao);
+    });
+
+    document.getElementById("qtdAtrasadas").textContent = atrasadas;
+    document.getElementById("qtdHoje").textContent = paraHoje;
+    document.getElementById("qtdProximas").textContent = proximas;
+
+    document.getElementById("qtdNaoLidas").textContent =
+        notificacoesApp.filter(n => !n.lida).length;
+
+    let estado = document.getElementById(
+        "estadoPermissaoNotificacoes"
+    );
+
+    if (!("Notification" in window)) {
+        estado.textContent = "Este navegador não suporta avisos.";
+    } else if (
+        Notification.permission === "granted" &&
+        localStorage.getItem("avisosSistemaAtivos") === "sim"
+    ) {
+        estado.textContent = "✅ Avisos do telemóvel ativados.";
+    } else {
+        estado.textContent = "Ativa os avisos para receber alertas enquanto utilizas o aplicativo.";
+    }
+
+    mostrarListaNotificacoes();
+}
+
+
+// Mostrar notificações
+function mostrarListaNotificacoes() {
+    let lista = document.getElementById("listaNotificacoes");
+
+    lista.innerHTML = "";
+
+    if (notificacoesApp.length === 0) {
+        lista.textContent = "Não tens notificações.";
+        return;
+    }
+
+    let ordenadas = [...notificacoesApp].sort(
+        (a, b) => new Date(b.criadaEm) - new Date(a.criadaEm)
+    );
+
+    ordenadas.forEach(notificacao => {
+        let cartao = document.createElement("div");
+
+        cartao.style.padding = "12px";
+        cartao.style.marginBottom = "10px";
+        cartao.style.borderRadius = "10px";
+        cartao.style.background = notificacao.lida ? "#f1f5fb" : "#fff4d6";
+        cartao.style.borderLeft = "5px solid #d6a943";
+
+        let titulo = document.createElement("strong");
+        titulo.textContent = notificacao.titulo;
+
+        let mensagem = document.createElement("p");
+        mensagem.textContent = notificacao.mensagem;
+
+        let data = document.createElement("small");
+        data.textContent = new Date(notificacao.criadaEm).toLocaleString("pt-PT");
+
+        let marcar = document.createElement("button");
+        marcar.textContent = notificacao.lida ? "Já lida" : "Marcar como lida";
+        marcar.disabled = notificacao.lida;
+
+        marcar.onclick = () => marcarNotificacaoLida(notificacao.id);
+
+        let apagar = document.createElement("button");
+        apagar.textContent = "🗑️ Apagar";
+        apagar.onclick = () => apagarNotificacao(notificacao.id);
+
+        cartao.appendChild(titulo);
+        cartao.appendChild(mensagem);
+        cartao.appendChild(data);
+        cartao.appendChild(document.createElement("br"));
+        cartao.appendChild(marcar);
+        cartao.appendChild(apagar);
+
+        lista.appendChild(cartao);
+    });
+}
+
+
+// Marcar uma como lida
+function marcarNotificacaoLida(id) {
+    let notificacao = notificacoesApp.find(n => n.id === id);
+    if (!notificacao) return;
+
+    notificacao.lida = true;
+    guardarNotificacoes();
+    atualizarNotificacoes();
+}
+
+
+// Marcar todas como lidas
+function marcarTodasComoLidas() {
+    notificacoesApp.forEach(n => n.lida = true);
+
+    guardarNotificacoes();
+    atualizarNotificacoes();
+}
+
+
+// Apagar notificação
+function apagarNotificacao(id) {
+    if (!confirm("Queres apagar esta notificação?")) return;
+
+    notificacoesApp = notificacoesApp.filter(n => n.id !== id);
+
+    guardarNotificacoes();
+    atualizarNotificacoes();
+}
+
+
+// Ativar avisos no telemóvel
+function pedirPermissaoNotificacoes() {
+    if (!("Notification" in window)) {
+        alert("O teu navegador não suporta notificações.");
+        return;
+    }
+
+    if (Notification.permission === "granted") {
+        localStorage.setItem("avisosSistemaAtivos", "sim");
+        atualizarNotificacoes();
+        alert("Avisos do telemóvel ativados!");
+        return;
+    }
+
+    Notification.requestPermission().then(permissao => {
+        if (permissao === "granted") {
+            localStorage.setItem("avisosSistemaAtivos", "sim");
+            alert("Autorização concedida!");
+        } else {
+            alert("A autorização não foi concedida.");
+        }
+
+        atualizarNotificacoes();
+    });
+      }
 
 /* Calendário */
 let dataCalendario = new Date();
@@ -2329,6 +2594,10 @@ mostrarNotas();
 mostrarMetas();
 mostrarHistoricoMetas();
 desenharCalendario();
+
+atualizarNotificacoes();
+
+setInterval(atualizarNotificacoes, 60000);
 
 </script>
 <script>
