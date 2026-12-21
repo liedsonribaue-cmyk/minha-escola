@@ -844,8 +844,13 @@ button:active {
     </button>
 
     <div id="listaMetas"></div>
-</div>
 
+<hr>
+
+<h3>📚 Histórico de Metas</h3>
+
+<div id="historicoMetas"></div>
+</div>
 <!-- Filtros -->
 <div class="painel">
     <h2>📋 Minhas tarefas</h2>
@@ -1165,6 +1170,7 @@ meta.dataConclusao = meta.concluida
 
     guardarMetas();
     mostrarMetas();
+  mostrarHistoricoMetas();
 }
 
 function apagarMeta(id) {
@@ -1273,7 +1279,46 @@ if (meta.dataConclusao) {
         });
     });
         }
+function mostrarHistoricoMetas() {
+    const historico = document.getElementById("historicoMetas");
 
+    if (!historico) return;
+
+    historico.innerHTML = "";
+
+    const concluidas = metasEstudo.filter(meta => meta.concluida);
+
+    if (concluidas.length === 0) {
+        historico.textContent = "Ainda não tens metas concluídas.";
+        return;
+    }
+
+    concluidas.forEach(meta => {
+        const cartao = document.createElement("div");
+
+        cartao.style.padding = "12px";
+        cartao.style.marginTop = "10px";
+        cartao.style.background = "#edf5ee";
+        cartao.style.borderLeft = "5px solid #2e8b57";
+        cartao.style.borderRadius = "8px";
+
+        const titulo = document.createElement("p");
+        titulo.textContent = "✅ " + meta.disciplina + " — " + meta.texto;
+
+        const data = document.createElement("p");
+        data.textContent = meta.dataConclusao
+            ? "Concluída em: " +
+              new Date(meta.dataConclusao).toLocaleDateString("pt-PT")
+            : "Data de conclusão não registada.";
+
+        data.style.fontSize = "13px";
+
+        cartao.appendChild(titulo);
+        cartao.appendChild(data);
+
+        historico.appendChild(cartao);
+    });
+}
 /* Atualizar resumo */
 function atualizarResumo() {
     let total = tarefas.length;
@@ -1933,8 +1978,9 @@ function carregarPerfil() {
 /* Iniciar aplicação */
 carregarPerfil();
 mostrar();
-  mostrarNotas();
-  mostrarMetas();
+mostrarNotas();
+mostrarMetas();
+mostrarHistoricoMetas();
 desenharCalendario();
 
 </script>
