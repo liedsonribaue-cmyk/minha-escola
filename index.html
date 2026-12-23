@@ -2818,5 +2818,100 @@ if ("serviceWorker" in navigator) {
     });
 }
 </script>
+  <!-- SALA DE ESTUDOS -->
+<div class="painel">
+    <h2>📚 Sala de Estudos</h2>
+
+    <p>Escolhe uma disciplina para começares a aprender.</p>
+
+    <label>Disciplina:</label>
+
+    <select id="disciplinaEstudo">
+        <option value="">Escolher disciplina</option>
+        <option>Matemática</option>
+        <option>Português</option>
+        <option>Física</option>
+        <option>Química</option>
+        <option>Geografia</option>
+    </select>
+
+    <button onclick="abrirDisciplina()">
+        Começar a estudar
+    </button>
+
+    <div id="conteudoEstudo"></div>
+</div>
+  <script>
+function abrirDisciplina() {
+    const disciplina = document.getElementById("disciplinaEstudo").value;
+    const area = document.getElementById("conteudoEstudo");
+
+    if (disciplina === "") {
+        area.textContent = "Escolhe uma disciplina primeiro.";
+        return;
+    }
+
+    if (disciplina === "Matemática") {
+        area.innerHTML = `
+            <h3>📘 Matemática - 11.ª classe</h3>
+
+            <h4>Matéria: Equações do 2.º grau</h4>
+
+            <p>Uma equação do 2.º grau tem a forma:</p>
+
+            <p><strong>ax² + bx + c = 0</strong></p>
+
+            <h4>Exemplo:</h4>
+            <p>x² - 5x + 6 = 0</p>
+
+            <h4>Agora tenta resolver:</h4>
+            <p>Quais são as duas raízes desta equação?</p>
+
+            <p>x² - 5x + 6 = 0</p>
+
+            <label>Primeira raiz:</label>
+            <input type="number" id="raiz1">
+
+            <label>Segunda raiz:</label>
+            <input type="number" id="raiz2">
+
+            <button onclick="corrigirMatematica()">
+                Corrigir exercício
+            </button>
+
+            <p id="resultadoMatematica"></p>
+        `;
+    } else {
+        area.innerHTML = `
+            <h3>${disciplina}</h3>
+            <p>Vamos preparar os conteúdos desta disciplina.</p>
+        `;
+    }
+}
+
+function corrigirMatematica() {
+    const r1 = Number(document.getElementById("raiz1").value);
+    const r2 = Number(document.getElementById("raiz2").value);
+
+    const resultado = document.getElementById("resultadoMatematica");
+
+    if (
+        document.getElementById("raiz1").value === "" ||
+        document.getElementById("raiz2").value === ""
+    ) {
+        resultado.textContent = "Preenche as duas respostas.";
+        return;
+    }
+
+    if (
+        (r1 === 2 && r2 === 3) ||
+        (r1 === 3 && r2 === 2)
+    ) {
+        resultado.textContent = "Muito bem! Acertaste nas duas raízes! 🎉";
+    } else {
+        resultado.textContent = "Ainda não está correto. Tenta novamente!";
+    }
+}
+  </script>
 </body>
 </html>
