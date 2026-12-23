@@ -3229,7 +3229,14 @@ try {
 } catch (erro) {
     pontuacoesEstudo = {};
 }
-
+Object.keys(pontuacoesEstudo).forEach(disciplina => {
+    if (typeof pontuacoesEstudo[disciplina] === "number") {
+        pontuacoesEstudo[disciplina] = {
+            acertos: pontuacoesEstudo[disciplina],
+            respondidas: pontuacoesEstudo[disciplina]
+        };
+    }
+});
 function guardarPontuacoes() {
     try {
         localStorage.setItem(
