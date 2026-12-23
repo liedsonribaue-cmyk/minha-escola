@@ -2863,7 +2863,7 @@ if ("serviceWorker" in navigator) {
     <div id="progressoEstudo"></div>
     <button onclick="mostrarProgresso()">Atualizar progresso</button>
 </div>
-
+<button onclick="reiniciarProgresso()">🔄 Reiniciar progresso</button>
 <script>
 const bancoEstudos = {
     "Matemática": {
@@ -3237,6 +3237,21 @@ Object.keys(pontuacoesEstudo).forEach(disciplina => {
         };
     }
 });
+  function reiniciarProgresso() {
+    const confirmar = confirm(
+        "Tens a certeza que queres reiniciar todas as pontuações da Sala de Estudos?"
+    );
+
+    if (!confirmar) return;
+
+    pontuacoesEstudo = {};
+
+    localStorage.removeItem("pontuacoesEstudo");
+
+    mostrarProgresso();
+
+    alert("Progresso reiniciado com sucesso!");
+  }
 function guardarPontuacoes() {
     try {
         localStorage.setItem(
