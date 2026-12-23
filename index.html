@@ -2842,11 +2842,60 @@ if ("serviceWorker" in navigator) {
     <div id="conteudoEstudo"></div>
 </div>
   <script>
+let pontuacaoMatematica = 0;
+let exercicioAtualMatematica = null;
+let exercicioRespondido = false;
+
+const exerciciosMatematica = {
+    facil: [
+        {
+            pergunta: "Resolve: x² - 5x + 6 = 0. Quais são as raízes?",
+            r1: 2,
+            r2: 3,
+            explicacao: "(x - 2)(x - 3) = 0. Logo, x = 2 ou x = 3."
+        },
+        {
+            pergunta: "Resolve: x² - 7x + 12 = 0.",
+            r1: 3,
+            r2: 4,
+            explicacao: "(x - 3)(x - 4) = 0. Logo, x = 3 ou x = 4."
+        }
+    ],
+    medio: [
+        {
+            pergunta: "Resolve: 2x² - 7x + 3 = 0.",
+            r1: 0.5,
+            r2: 3,
+            explicacao: "Δ = 49 - 24 = 25. As raízes são 0,5 e 3."
+        },
+        {
+            pergunta: "Resolve: 3x² - 10x + 3 = 0.",
+            r1: 1 / 3,
+            r2: 3,
+            explicacao: "Δ = 100 - 36 = 64. As raízes são 1/3 e 3."
+        }
+    ],
+    dificil: [
+        {
+            pergunta: "Resolve aproximadamente: x² - 2x - 1 = 0.",
+            r1: 1 - Math.sqrt(2),
+            r2: 1 + Math.sqrt(2),
+            explicacao: "As raízes são 1 - √2 e 1 + √2, aproximadamente -0,414 e 2,414."
+        },
+        {
+            pergunta: "Resolve aproximadamente: x² - 4x + 1 = 0.",
+            r1: 2 - Math.sqrt(3),
+            r2: 2 + Math.sqrt(3),
+            explicacao: "As raízes são 2 - √3 e 2 + √3, aproximadamente 0,268 e 3,732."
+        }
+    ]
+};
+
 function abrirDisciplina() {
     const disciplina = document.getElementById("disciplinaEstudo").value;
     const area = document.getElementById("conteudoEstudo");
 
-    if (disciplina === "") {
+    if (!disciplina) {
         area.textContent = "Escolhe uma disciplina primeiro.";
         return;
     }
@@ -2854,64 +2903,106 @@ function abrirDisciplina() {
     if (disciplina === "Matemática") {
         area.innerHTML = `
             <h3>📘 Matemática - 11.ª classe</h3>
-
-            <h4>Matéria: Equações do 2.º grau</h4>
-
+            <h4>Equações do 2.º grau</h4>
             <p>Uma equação do 2.º grau tem a forma:</p>
-
             <p><strong>ax² + bx + c = 0</strong></p>
+            <p>Escolhe o nível dos exercícios:</p>
 
-            <h4>Exemplo:</h4>
-            <p>x² - 5x + 6 = 0</p>
+            <select id="nivelMatematica">
+                <option value="facil">Fácil</option>
+                <option value="medio">Médio</option>
+                <option value="dificil">Difícil</option>
+            </select>
 
-            <h4>Agora tenta resolver:</h4>
-            <p>Quais são as duas raízes desta equação?</p>
-
-            <p>x² - 5x + 6 = 0</p>
-
-            <label>Primeira raiz:</label>
-            <input type="number" id="raiz1">
-
-            <label>Segunda raiz:</label>
-            <input type="number" id="raiz2">
-
-            <button onclick="corrigirMatematica()">
-                Corrigir exercício
+            <button onclick="novoExercicioMatematica()">
+                Começar exercícios
             </button>
 
-            <p id="resultadoMatematica"></p>
+            <div id="areaExercicioMatematica"></div>
+            <p id="pontuacaoMatematica">Pontuação: ${pontuacaoMatematica}</p>
         `;
     } else {
-        area.innerHTML = `
-            <h3>${disciplina}</h3>
-            <p>Vamos preparar os conteúdos desta disciplina.</p>
-        `;
+        area.textContent =
+            "Os conteúdos desta disciplina serão acrescentados em breve.";
     }
 }
 
-function corrigirMatematica() {
-    const r1 = Number(document.getElementById("raiz1").value);
-    const r2 = Number(document.getElementById("raiz2").value);
+function novoExercicioMatematica() {
+    const nivel = document.getElementById("nivelMatematica").value;
+    const lista = exerciciosMatematica[nivel];
+    const indice = Math.floor(Math.random() * lista.length);
 
+    exercicioAtualMatematica = lista[indice];
+    exercicioRespondido = false;
+
+    document.getElementById("areaExercicioMatematica").innerHTML = `
+        <h4>Exercício - ${nivel}</h4>
+        <p>${exercicioAtualMatematica.pergunta}</p>
+
+        <label>Primeira raiz:</label>
+        <input type="number" step="any" id="raiz1">
+
+        <label>Segunda raiz:</label>
+        <input type="number" step="any" id="raiz2">
+
+        <button onclick="corrigirMatematica()">
+            Corrigir resposta
+        </button>
+
+        <div id="resultadoMatematica"></div>
+
+        <button onclick="novoExercicioMatematica()">
+            Próximo exercício
+        </button>
+    `;
+}
+
+function corrigirMatematica() {
+    if (!exercicioAtualMatematica || exercicioRespondido) {
+        return;
+    }
+
+    const campo1 = document.getElementById("raiz1");
+    const campo2 = document.getElementById("raiz2");
     const resultado = document.getElementById("resultadoMatematica");
 
-    if (
-        document.getElementById("raiz1").value === "" ||
-        document.getElementById("raiz2").value === ""
-    ) {
+    if (campo1.value === "" || campo2.value === "") {
         resultado.textContent = "Preenche as duas respostas.";
         return;
     }
 
-    if (
-        (r1 === 2 && r2 === 3) ||
-        (r1 === 3 && r2 === 2)
-    ) {
-        resultado.textContent = "Muito bem! Acertaste nas duas raízes! 🎉";
+    const r1 = Number(campo1.value);
+    const r2 = Number(campo2.value);
+    const esperado1 = exercicioAtualMatematica.r1;
+    const esperado2 = exercicioAtualMatematica.r2;
+    const tolerancia = 0.02;
+
+    const acertou =
+        (Math.abs(r1 - esperado1) <= tolerancia &&
+         Math.abs(r2 - esperado2) <= tolerancia) ||
+        (Math.abs(r1 - esperado2) <= tolerancia &&
+         Math.abs(r2 - esperado1) <= tolerancia);
+
+    exercicioRespondido = true;
+
+    if (acertou) {
+        pontuacaoMatematica++;
+        resultado.innerHTML = "<p>🎉 Muito bem! Resposta correta!</p>";
     } else {
-        resultado.textContent = "Ainda não está correto. Tenta novamente!";
+        resultado.innerHTML = "<p>Resposta incorreta. Continua a aprender!</p>";
     }
+
+    resultado.innerHTML += `
+        <p><strong>Explicação:</strong>
+        ${exercicioAtualMatematica.explicacao}</p>
+        <p>Resposta: ${esperado1.toFixed(3)} e ${esperado2.toFixed(3)}</p>
+    `;
+
+    document.getElementById("pontuacaoMatematica").textContent =
+        "Pontuação: " + pontuacaoMatematica;
 }
+
+
   </script>
 </body>
 </html>
