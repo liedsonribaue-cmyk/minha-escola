@@ -702,6 +702,15 @@ body {
         rgba(245,237,218,0.86)
     );
 }
+ input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    min-height: 18px;
+    margin-right: 8px;
+    vertical-align: middle;
+    accent-color: #1e4f91;
+ } 
 </style>
 </head>
 
@@ -2819,10 +2828,11 @@ if ("serviceWorker" in navigator) {
 }
 </script>
   
-<!-- SALA DE ESTUDOS -->
+
+<!-- SALA DE ESTUDOS - VERSÃO ATUALIZADA -->
 <div class="painel">
     <h2>📚 Sala de Estudos</h2>
-    <p>Aprende, pratica e testa os teus conhecimentos.</p>
+    <p>Pratica, testa os teus conhecimentos e acompanha o teu progresso.</p>
 
     <label>Disciplina:</label>
     <select id="disciplinaEstudo">
@@ -2843,117 +2853,63 @@ if ("serviceWorker" in navigator) {
         <option value="dificil">Difícil</option>
     </select>
 
-    <button onclick="abrirDisciplina()">
-        Começar a estudar
-    </button>
+    <button onclick="iniciarEstudo()">Começar a praticar</button>
+    <button onclick="iniciarTeste()">Iniciar teste completo</button>
 
     <div id="conteudoEstudo"></div>
+
+    <hr>
+    <h3>🏆 Meu progresso</h3>
+    <div id="progressoEstudo"></div>
+    <button onclick="mostrarProgresso()">Atualizar progresso</button>
 </div>
 
 <script>
 const bancoEstudos = {
-    
-"Matemática": {
-    facil: [
-        {
-            pergunta: "Resolve: x² - 5x + 6 = 0. Quais são as raízes?",
-            opcoes: [
-                "1 e 6",
-                "2 e 3",
-                "-2 e -3"
-            ],
-            correta: 1,
-            explicacao: "Procuramos dois números cuja soma seja 5 e cujo produto seja 6: 2 e 3. Assim, (x - 2)(x - 3) = 0. Logo, x = 2 ou x = 3."
-        },
-        {
-            pergunta: "Qual é o valor do discriminante de x² - 4x + 3 = 0?",
-            opcoes: [
-                "4",
-                "8",
-                "16"
-            ],
-            correta: 0,
-            explicacao: "Δ = b² - 4ac. Temos a = 1, b = -4 e c = 3. Então Δ = 16 - 12 = 4."
-        },
-        {
-            pergunta: "Uma equação do 2.º grau tem quantas raízes no máximo?",
-            opcoes: [
-                "Uma",
-                "Duas",
-                "Três"
-            ],
-            correta: 1,
-            explicacao: "Uma equação do 2.º grau pode ter duas raízes reais, uma raiz real dupla ou nenhuma raiz real."
-        }
-    ],
-
-    medio: [
-        {
-            pergunta: "Calcula o discriminante: 2x² - 7x + 3 = 0.",
-            opcoes: [
-                "25",
-                "36",
-                "49"
-            ],
-            correta: 0,
-            explicacao: "Δ = b² - 4ac. Δ = (-7)² - 4(2)(3) = 49 - 24 = 25."
-        },
-        {
-            pergunta: "Resolve: 2x² - 7x + 3 = 0.",
-            opcoes: [
-                "1 e 3",
-                "0,5 e 3",
-                "2 e 4"
-            ],
-            correta: 1,
-            explicacao: "Pela fórmula resolvente: x = (7 ± √25)/4. Assim, x₁ = 3 e x₂ = 0,5."
-        },
-        {
-            pergunta: "Se Δ = 0, quantas soluções reais distintas existem?",
-            opcoes: [
-                "Duas",
-                "Nenhuma",
-                "Uma"
-            ],
-            correta: 2,
-            explicacao: "Quando o discriminante é zero, as duas raízes são iguais. Existe uma única solução real distinta."
-        }
-    ],
-
-    dificil: [
-        {
-            pergunta: "Resolve: 3x² - 10x + 3 = 0.",
-            opcoes: [
-                "1/3 e 3",
-                "1 e 3",
-                "-1/3 e 3"
-            ],
-            correta: 0,
-            explicacao: "Δ = 100 - 36 = 64. Pela fórmula resolvente: x = (10 ± 8)/6. As raízes são 3 e 1/3."
-        },
-        {
-            pergunta: "Qual é a soma das raízes de 2x² - 7x + 3 = 0?",
-            opcoes: [
-                "3",
-                "3,5",
-                "7"
-            ],
-            correta: 1,
-            explicacao: "A soma das raízes é -b/a. Logo, S = -(-7)/2 = 7/2 = 3,5."
-        },
-        {
-            pergunta: "Qual é o produto das raízes de 2x² - 7x + 3 = 0?",
-            opcoes: [
-                "3,5",
-                "2",
-                "1,5"
-            ],
-            correta: 2,
-            explicacao: "O produto das raízes é c/a. Logo, P = 3/2 = 1,5."
-        }
-    ]
-},
-
+    "Matemática": {
+        facil: [
+            {
+                pergunta: "Quanto é 5 + 7?",
+                opcoes: ["10", "12", "14"],
+                correta: 1,
+                explicacao: "5 + 7 = 12."
+            },
+            {
+                pergunta: "Qual é o resultado de 8 × 4?",
+                opcoes: ["24", "32", "36"],
+                correta: 1,
+                explicacao: "8 × 4 = 32."
+            }
+        ],
+        medio: [
+            {
+                pergunta: "Qual é o valor de x em 2x + 4 = 10?",
+                opcoes: ["2", "3", "4"],
+                correta: 1,
+                explicacao: "2x = 10 - 4 = 6. Logo, x = 3."
+            },
+            {
+                pergunta: "Qual é o discriminante de x² - 4x + 3 = 0?",
+                opcoes: ["4", "8", "16"],
+                correta: 0,
+                explicacao: "Δ = b² - 4ac = 16 - 12 = 4."
+            }
+        ],
+        dificil: [
+            {
+                pergunta: "Quais são as raízes de x² - 5x + 6 = 0?",
+                opcoes: ["1 e 6", "2 e 3", "-2 e -3"],
+                correta: 1,
+                explicacao: "(x - 2)(x - 3) = 0. As raízes são 2 e 3."
+            },
+            {
+                pergunta: "Resolve 2x² - 7x + 3 = 0.",
+                opcoes: ["3 e 0,5", "2 e 1", "3 e 2"],
+                correta: 0,
+                explicacao: "Δ = 25. Pela fórmula resolvente, as raízes são 3 e 0,5."
+            }
+        ]
+    },
 
     "Física": {
         facil: [
@@ -2961,7 +2917,13 @@ const bancoEstudos = {
                 pergunta: "Qual é a unidade de força no Sistema Internacional?",
                 opcoes: ["Joule", "Newton", "Watt"],
                 correta: 1,
-                explicacao: "A força é medida em Newton (N)."
+                explicacao: "A força mede-se em newtons (N)."
+            },
+            {
+                pergunta: "Qual é a unidade de tempo no Sistema Internacional?",
+                opcoes: ["Segundo", "Metro", "Quilograma"],
+                correta: 0,
+                explicacao: "A unidade de tempo no Sistema Internacional é o segundo (s)."
             }
         ],
         medio: [
@@ -2969,10 +2931,22 @@ const bancoEstudos = {
                 pergunta: "Qual é a fórmula da velocidade média?",
                 opcoes: ["Distância / tempo", "Massa × volume", "Força / área"],
                 correta: 0,
-                explicacao: "A velocidade média é calculada dividindo a distância pelo tempo."
+                explicacao: "A velocidade média é a distância percorrida dividida pelo tempo."
+            },
+            {
+                pergunta: "Um corpo percorre 60 metros em 10 segundos. Qual é a velocidade média?",
+                opcoes: ["6 m/s", "10 m/s", "60 m/s"],
+                correta: 0,
+                explicacao: "v = 60 / 10 = 6 m/s."
             }
         ],
         dificil: [
+            {
+                pergunta: "Um corpo tem massa de 4 kg e aceleração de 3 m/s². Qual é a força resultante?",
+                opcoes: ["7 N", "12 N", "16 N"],
+                correta: 1,
+                explicacao: "F = m × a = 4 × 3 = 12 N."
+            },
             {
                 pergunta: "Um corpo percorre 100 metros em 20 segundos. Qual é a velocidade média?",
                 opcoes: ["2 m/s", "5 m/s", "10 m/s"],
@@ -2989,6 +2963,12 @@ const bancoEstudos = {
                 opcoes: ["O", "Ox", "Og"],
                 correta: 0,
                 explicacao: "O símbolo químico do oxigénio é O."
+            },
+            {
+                pergunta: "Qual é a fórmula química da água?",
+                opcoes: ["CO₂", "H₂O", "O₂"],
+                correta: 1,
+                explicacao: "A água é formada por dois átomos de hidrogénio e um de oxigénio."
             }
         ],
         medio: [
@@ -2997,14 +2977,26 @@ const bancoEstudos = {
                 opcoes: ["3", "7", "10"],
                 correta: 1,
                 explicacao: "Uma solução neutra apresenta pH igual a 7."
+            },
+            {
+                pergunta: "Quais são os componentes principais de uma solução?",
+                opcoes: ["Soluto e solvente", "Ácido e metal", "Gás e calor"],
+                correta: 0,
+                explicacao: "Uma solução é constituída por soluto e solvente."
             }
         ],
         dificil: [
             {
-                pergunta: "Qual é a fórmula química da água?",
-                opcoes: ["CO₂", "H₂O", "O₂"],
+                pergunta: "Qual é a concentração molar de 2 mol de soluto em 4 litros de solução?",
+                opcoes: ["0,5 mol/L", "2 mol/L", "8 mol/L"],
+                correta: 0,
+                explicacao: "C = n/V = 2/4 = 0,5 mol/L."
+            },
+            {
+                pergunta: "Quantos átomos de hidrogénio existem numa molécula de H₂O?",
+                opcoes: ["1", "2", "3"],
                 correta: 1,
-                explicacao: "A água é formada por dois átomos de hidrogénio e um de oxigénio: H₂O."
+                explicacao: "O número 2 indica que existem dois átomos de hidrogénio."
             }
         ]
     },
@@ -3016,6 +3008,12 @@ const bancoEstudos = {
                 opcoes: ["Correr", "Bonito", "Casa"],
                 correta: 2,
                 explicacao: "Casa é um substantivo porque nomeia um ser ou objeto."
+            },
+            {
+                pergunta: "Qual destas palavras é um adjetivo?",
+                opcoes: ["Feliz", "Correr", "Mesa"],
+                correta: 0,
+                explicacao: "Feliz é um adjetivo que caracteriza alguém."
             }
         ],
         medio: [
@@ -3024,6 +3022,12 @@ const bancoEstudos = {
                 opcoes: ["Cidadões", "Cidadãos", "Cidadães"],
                 correta: 1,
                 explicacao: "O plural correto de cidadão é cidadãos."
+            },
+            {
+                pergunta: "Na frase 'Os alunos estudam', qual é o sujeito?",
+                opcoes: ["Estudam", "Os alunos", "Alunos estudam"],
+                correta: 1,
+                explicacao: "Os alunos é o sujeito da frase."
             }
         ],
         dificil: [
@@ -3032,6 +3036,12 @@ const bancoEstudos = {
                 opcoes: ["Aluno", "Bastante", "Estudou"],
                 correta: 2,
                 explicacao: "Estudou é o verbo da frase."
+            },
+            {
+                pergunta: "Qual é a figura de estilo em 'O vento sussurrava'?",
+                opcoes: ["Personificação", "Comparação", "Hipérbole"],
+                correta: 0,
+                explicacao: "Atribui-se ao vento uma ação humana. Isso é personificação."
             }
         ]
     },
@@ -3043,6 +3053,12 @@ const bancoEstudos = {
                 opcoes: ["Ásia", "África", "Europa"],
                 correta: 1,
                 explicacao: "Moçambique fica no continente africano."
+            },
+            {
+                pergunta: "Qual é o maior oceano do planeta?",
+                opcoes: ["Atlântico", "Índico", "Pacífico"],
+                correta: 2,
+                explicacao: "O oceano Pacífico é o maior do planeta."
             }
         ],
         medio: [
@@ -3050,15 +3066,31 @@ const bancoEstudos = {
                 pergunta: "Qual é a capital de Moçambique?",
                 opcoes: ["Beira", "Pemba", "Maputo"],
                 correta: 2,
-                explicacao: "A capital de Moçambique é Maputo."
-            }
-        ],
-        dificil: [
+                explicacao: "Maputo é a capital de Moçambique."
+            },
             {
                 pergunta: "Qual é o oceano que banha a costa de Moçambique?",
                 opcoes: ["Atlântico", "Índico", "Pacífico"],
                 correta: 1,
-                explicacao: "Moçambique tem uma extensa costa banhada pelo oceano Índico."
+                explicacao: "A costa de Moçambique é banhada pelo oceano Índico."
+            }
+        ],
+        dificil: [
+            {
+                pergunta: "Como se chama o estudo da distribuição da população?",
+                opcoes: ["Geografia da população", "Geologia", "Meteorologia"],
+                correta: 0,
+                explicacao: "A geografia da população estuda a distribuição e as características da população."
+            },
+            {
+                pergunta: "O que é urbanização?",
+                opcoes: [
+                    "Crescimento das áreas urbanas",
+                    "Diminuição das chuvas",
+                    "Formação de montanhas"
+                ],
+                correta: 0,
+                explicacao: "Urbanização é o crescimento das cidades e da população urbana."
             }
         ]
     },
@@ -3073,15 +3105,31 @@ const bancoEstudos = {
                     "Estudar somente os animais"
                 ],
                 correta: 0,
-                explicacao: "A Filosofia procura compreender a realidade através da reflexão e do pensamento crítico."
+                explicacao: "A Filosofia procura compreender a realidade através da reflexão."
+            },
+            {
+                pergunta: "Qual é uma característica da Filosofia?",
+                opcoes: ["Reflexão crítica", "Aceitação sem perguntas", "Imitação"],
+                correta: 0,
+                explicacao: "A Filosofia utiliza a reflexão e o pensamento crítico."
             }
         ],
         medio: [
             {
-                pergunta: "Quem é conhecido como um dos grandes filósofos da Grécia Antiga?",
-                opcoes: ["Sócrates", "Newton", "Darwin"],
+                pergunta: "Quem foi Sócrates?",
+                opcoes: ["Um filósofo grego", "Um cientista moderno", "Um explorador"],
                 correta: 0,
                 explicacao: "Sócrates foi um importante filósofo da Grécia Antiga."
+            },
+            {
+                pergunta: "O que é argumentar?",
+                opcoes: [
+                    "Apresentar razões para defender uma ideia",
+                    "Repetir palavras",
+                    "Evitar pensar"
+                ],
+                correta: 0,
+                explicacao: "Argumentar é apresentar razões que sustentam uma ideia."
             }
         ],
         dificil: [
@@ -3093,7 +3141,17 @@ const bancoEstudos = {
                     "Decorar palavras sem compreender"
                 ],
                 correta: 1,
-                explicacao: "Pensamento crítico significa analisar informações, razões e argumentos antes de chegar a uma conclusão."
+                explicacao: "Pensamento crítico significa analisar informações e argumentos."
+            },
+            {
+                pergunta: "Qual é a diferença entre opinião e argumento?",
+                opcoes: [
+                    "O argumento apresenta razões para defender uma ideia",
+                    "São sempre a mesma coisa",
+                    "A opinião é sempre científica"
+                ],
+                correta: 0,
+                explicacao: "Um argumento apresenta razões que justificam uma afirmação."
             }
         ]
     },
@@ -3105,6 +3163,12 @@ const bancoEstudos = {
                 opcoes: ["Boa noite", "Bom dia", "Boa tarde"],
                 correta: 1,
                 explicacao: "'Good morning' significa 'Bom dia'."
+            },
+            {
+                pergunta: "O que significa 'Thank you'?",
+                opcoes: ["Desculpa", "Obrigado", "Adeus"],
+                correta: 1,
+                explicacao: "'Thank you' significa 'Obrigado'."
             }
         ],
         medio: [
@@ -3113,6 +3177,12 @@ const bancoEstudos = {
                 opcoes: ["Goed", "Going", "Went"],
                 correta: 2,
                 explicacao: "O passado simples de 'go' é 'went'."
+            },
+            {
+                pergunta: "Completa: 'She ___ to school every day.'",
+                opcoes: ["go", "goes", "going"],
+                correta: 1,
+                explicacao: "Na terceira pessoa do singular, no presente simples, usamos 'goes'."
             }
         ],
         dificil: [
@@ -3124,20 +3194,134 @@ const bancoEstudos = {
                     "She going to school."
                 ],
                 correta: 1,
-                explicacao: "Na terceira pessoa do singular, no presente simples, usamos 'goes'."
+                explicacao: "A forma correta é 'She goes to school'."
+            },
+            {
+                pergunta: "Qual é a forma negativa de 'He likes football'?",
+                opcoes: [
+                    "He don't likes football.",
+                    "He doesn't like football.",
+                    "He not like football."
+                ],
+                correta: 1,
+                explicacao: "Na negativa da terceira pessoa usamos doesn't + verbo na forma base."
             }
         ]
     }
 };
 
-let exercicioAtual = null;
+// DADOS E PONTUAÇÕES
 let disciplinaAtual = "";
 let nivelAtual = "";
+let exercicioAtual = null;
 let respondido = false;
+let listaPerguntas = [];
+let indicePergunta = 0;
+let modoTeste = false;
+let acertosSessao = 0;
 
-const pontuacoesEstudo = {};
+let pontuacoesEstudo = {};
 
-function abrirDisciplina() {
+try {
+    pontuacoesEstudo = JSON.parse(
+        localStorage.getItem("pontuacoesEstudo") || "{}"
+    );
+} catch (erro) {
+    pontuacoesEstudo = {};
+}
+
+function guardarPontuacoes() {
+    try {
+        localStorage.setItem(
+            "pontuacoesEstudo",
+            JSON.stringify(pontuacoesEstudo)
+        );
+    } catch (erro) {
+        console.log("Não foi possível guardar a pontuação.");
+    }
+}
+
+function atualizarProgresso() {
+    mostrarProgresso();
+}
+
+function mostrarProgresso() {
+    const area = document.getElementById("progressoEstudo");
+    if (!area) return;
+
+    let html = "";
+
+    Object.keys(bancoEstudos).forEach(disciplina => {
+        const dados = pontuacoesEstudo[disciplina] || {
+            acertos: 0,
+            respondidas: 0
+        };
+
+        html += `
+            <p>
+                <strong>${disciplina}:</strong>
+                ${dados.acertos || 0} acertos em
+                ${dados.respondidas || 0} respostas.
+            </p>
+        `;
+    });
+
+    area.innerHTML = html;
+}
+
+function prepararPergunta() {
+    const area = document.getElementById("conteudoEstudo");
+
+    if (indicePergunta >= listaPerguntas.length) {
+        area.innerHTML = `
+            <h3>🎉 Atividade concluída!</h3>
+            <p>Acertaste ${acertosSessao} de ${listaPerguntas.length} perguntas.</p>
+            <p>Continua a praticar para melhorares os teus resultados!</p>
+            <button onclick="iniciarEstudo()">Praticar novamente</button>
+        `;
+        mostrarProgresso();
+        return;
+    }
+
+    exercicioAtual = listaPerguntas[indicePergunta];
+    respondido = false;
+
+    const nomesNiveis = {
+        facil: "Fácil",
+        medio: "Médio",
+        dificil: "Difícil"
+    };
+
+    let html = `
+        <hr>
+        <h3>📘 ${disciplinaAtual} - 11.ª classe</h3>
+        <h4>Nível: ${modoTeste ? "Teste completo" : nomesNiveis[nivelAtual]}</h4>
+        <p>Pergunta ${indicePergunta + 1} de ${listaPerguntas.length}</p>
+        <p><strong>${exercicioAtual.pergunta}</strong></p>
+    `;
+
+    exercicioAtual.opcoes.forEach((opcao, indice) => {
+        html += `
+            <label style="display:block; margin:12px 0;">
+                <input type="radio" name="respostaEstudo" value="${indice}">
+                ${opcao}
+            </label>
+        `;
+    });
+
+    html += `
+        <button onclick="corrigirEstudo()">Corrigir resposta</button>
+        <div id="resultadoEstudo"></div>
+        <p>Pontuação desta sessão: ${acertosSessao}</p>
+        <button id="botaoProxima" onclick="proximaPergunta()" style="display:none;">
+            Próxima pergunta
+        </button>
+    `;
+
+    area.innerHTML = html;
+}
+
+function iniciarEstudo() {
     disciplinaAtual = document.getElementById("disciplinaEstudo").value;
     nivelAtual = document.getElementById("nivelEstudo").value;
 
@@ -3148,49 +3332,42 @@ function abrirDisciplina() {
         return;
     }
 
-    const exercicios = bancoEstudos[disciplinaAtual][nivelAtual];
+    modoTeste = false;
+    listaPerguntas = [...bancoEstudos[disciplinaAtual][nivelAtual]];
+    indicePergunta = 0;
+    acertosSessao = 0;
 
-    exercicioAtual = exercicios[
-        Math.floor(Math.random() * exercicios.length)
-    ];
+    prepararPergunta();
+}
 
-    respondido = false;
+function iniciarTeste() {
+    disciplinaAtual = document.getElementById("disciplinaEstudo").value;
 
-    if (pontuacoesEstudo[disciplinaAtual] === undefined) {
-        pontuacoesEstudo[disciplinaAtual] = 0;
+    const area = document.getElementById("conteudoEstudo");
+
+    if (!disciplinaAtual) {
+        area.textContent = "Escolhe uma disciplina primeiro.";
+        return;
     }
 
-    let html = `
-        <h3>📘 ${disciplinaAtual} - 11.ª classe</h3>
-        <h4>Nível: ${nivelAtual}</h4>
-        <p><strong>${exercicioAtual.pergunta}</strong></p>
-    `;
+    modoTeste = true;
+    listaPerguntas = [
+        ...bancoEstudos[disciplinaAtual].facil,
+        ...bancoEstudos[disciplinaAtual].medio,
+        ...bancoEstudos[disciplinaAtual].dificil
+    ];
 
-    exercicioAtual.opcoes.forEach((opcao, indice) => {
-        html += `
-            <label style="display:block; margin:10px 0;">
-                <input type="radio" name="respostaEstudo" value="${indice}">
-                ${opcao}
-            </label>
-        `;
-    });
+    indicePergunta = 0;
+    acertosSessao = 0;
 
-    html += `
-        <button onclick="corrigirEstudo()">Corrigir resposta</button>
-        <div id="resultadoEstudo"></div>
-        <p id="pontuacaoEstudo">
-            Pontuação: ${pontuacoesEstudo[disciplinaAtual]}
-        </p>
-    `;
-
-    area.innerHTML = html;
+    prepararPergunta();
 }
 
 function corrigirEstudo() {
     const resultado = document.getElementById("resultadoEstudo");
 
     if (respondido) {
-        resultado.textContent = "Este exercício já foi corrigido.";
+        resultado.textContent = "Esta pergunta já foi corrigida.";
         return;
     }
 
@@ -3207,12 +3384,24 @@ function corrigirEstudo() {
 
     const resposta = Number(escolha.value);
 
+    if (!pontuacoesEstudo[disciplinaAtual]) {
+        pontuacoesEstudo[disciplinaAtual] = {
+            acertos: 0,
+            respondidas: 0
+        };
+    }
+
+    pontuacoesEstudo[disciplinaAtual].respondidas++;
+
     if (resposta === exercicioAtual.correta) {
-        pontuacoesEstudo[disciplinaAtual]++;
+        acertosSessao++;
+        pontuacoesEstudo[disciplinaAtual].acertos++;
         resultado.innerHTML = "<p>🎉 Muito bem! Resposta correta!</p>";
     } else {
-        resultado.innerHTML = "<p>Não foi desta vez. Continua a aprender!</p>";
+        resultado.innerHTML = "<p>Resposta incorreta. Continua a aprender!</p>";
     }
+
+    guardarPontuacoes();
 
     resultado.innerHTML += `
         <p><strong>Explicação:</strong>
@@ -3221,10 +3410,25 @@ function corrigirEstudo() {
         ${exercicioAtual.opcoes[exercicioAtual.correta]}</p>
     `;
 
-    document.getElementById("pontuacaoEstudo").textContent =
-        "Pontuação: " + pontuacoesEstudo[disciplinaAtual];
+    document.getElementById("botaoProxima").style.display = "block";
+
+    mostrarProgresso();
 }
+
+function proximaPergunta() {
+    if (!respondido) {
+        alert("Corrige a pergunta antes de continuar.");
+        return;
+    }
+
+    indicePergunta++;
+    prepararPergunta();
+}
+
+mostrarProgresso();
 </script>
+<!-- FIM DA SALA DE ESTUDOS -->
+
 
 </body>
 </html>
