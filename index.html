@@ -2818,21 +2818,29 @@ if ("serviceWorker" in navigator) {
     });
 }
 </script>
-  <!-- SALA DE ESTUDOS -->
+  
+<!-- SALA DE ESTUDOS -->
 <div class="painel">
     <h2>📚 Sala de Estudos</h2>
-
-    <p>Escolhe uma disciplina para começares a aprender.</p>
+    <p>Aprende, pratica e testa os teus conhecimentos.</p>
 
     <label>Disciplina:</label>
-
     <select id="disciplinaEstudo">
         <option value="">Escolher disciplina</option>
         <option>Matemática</option>
-        <option>Português</option>
         <option>Física</option>
         <option>Química</option>
+        <option>Português</option>
         <option>Geografia</option>
+        <option>Filosofia</option>
+        <option>Inglês</option>
+    </select>
+
+    <label>Nível:</label>
+    <select id="nivelEstudo">
+        <option value="facil">Fácil</option>
+        <option value="medio">Médio</option>
+        <option value="dificil">Difícil</option>
     </select>
 
     <button onclick="abrirDisciplina()">
@@ -2841,168 +2849,382 @@ if ("serviceWorker" in navigator) {
 
     <div id="conteudoEstudo"></div>
 </div>
-  <script>
-let pontuacaoMatematica = 0;
-let exercicioAtualMatematica = null;
-let exercicioRespondido = false;
 
-const exerciciosMatematica = {
+<script>
+const bancoEstudos = {
+    
+"Matemática": {
     facil: [
         {
             pergunta: "Resolve: x² - 5x + 6 = 0. Quais são as raízes?",
-            r1: 2,
-            r2: 3,
-            explicacao: "(x - 2)(x - 3) = 0. Logo, x = 2 ou x = 3."
+            opcoes: [
+                "1 e 6",
+                "2 e 3",
+                "-2 e -3"
+            ],
+            correta: 1,
+            explicacao: "Procuramos dois números cuja soma seja 5 e cujo produto seja 6: 2 e 3. Assim, (x - 2)(x - 3) = 0. Logo, x = 2 ou x = 3."
         },
         {
-            pergunta: "Resolve: x² - 7x + 12 = 0.",
-            r1: 3,
-            r2: 4,
-            explicacao: "(x - 3)(x - 4) = 0. Logo, x = 3 ou x = 4."
+            pergunta: "Qual é o valor do discriminante de x² - 4x + 3 = 0?",
+            opcoes: [
+                "4",
+                "8",
+                "16"
+            ],
+            correta: 0,
+            explicacao: "Δ = b² - 4ac. Temos a = 1, b = -4 e c = 3. Então Δ = 16 - 12 = 4."
+        },
+        {
+            pergunta: "Uma equação do 2.º grau tem quantas raízes no máximo?",
+            opcoes: [
+                "Uma",
+                "Duas",
+                "Três"
+            ],
+            correta: 1,
+            explicacao: "Uma equação do 2.º grau pode ter duas raízes reais, uma raiz real dupla ou nenhuma raiz real."
         }
     ],
+
     medio: [
         {
-            pergunta: "Resolve: 2x² - 7x + 3 = 0.",
-            r1: 0.5,
-            r2: 3,
-            explicacao: "Δ = 49 - 24 = 25. As raízes são 0,5 e 3."
+            pergunta: "Calcula o discriminante: 2x² - 7x + 3 = 0.",
+            opcoes: [
+                "25",
+                "36",
+                "49"
+            ],
+            correta: 0,
+            explicacao: "Δ = b² - 4ac. Δ = (-7)² - 4(2)(3) = 49 - 24 = 25."
         },
         {
-            pergunta: "Resolve: 3x² - 10x + 3 = 0.",
-            r1: 1 / 3,
-            r2: 3,
-            explicacao: "Δ = 100 - 36 = 64. As raízes são 1/3 e 3."
+            pergunta: "Resolve: 2x² - 7x + 3 = 0.",
+            opcoes: [
+                "1 e 3",
+                "0,5 e 3",
+                "2 e 4"
+            ],
+            correta: 1,
+            explicacao: "Pela fórmula resolvente: x = (7 ± √25)/4. Assim, x₁ = 3 e x₂ = 0,5."
+        },
+        {
+            pergunta: "Se Δ = 0, quantas soluções reais distintas existem?",
+            opcoes: [
+                "Duas",
+                "Nenhuma",
+                "Uma"
+            ],
+            correta: 2,
+            explicacao: "Quando o discriminante é zero, as duas raízes são iguais. Existe uma única solução real distinta."
         }
     ],
+
     dificil: [
         {
-            pergunta: "Resolve aproximadamente: x² - 2x - 1 = 0.",
-            r1: 1 - Math.sqrt(2),
-            r2: 1 + Math.sqrt(2),
-            explicacao: "As raízes são 1 - √2 e 1 + √2, aproximadamente -0,414 e 2,414."
+            pergunta: "Resolve: 3x² - 10x + 3 = 0.",
+            opcoes: [
+                "1/3 e 3",
+                "1 e 3",
+                "-1/3 e 3"
+            ],
+            correta: 0,
+            explicacao: "Δ = 100 - 36 = 64. Pela fórmula resolvente: x = (10 ± 8)/6. As raízes são 3 e 1/3."
         },
         {
-            pergunta: "Resolve aproximadamente: x² - 4x + 1 = 0.",
-            r1: 2 - Math.sqrt(3),
-            r2: 2 + Math.sqrt(3),
-            explicacao: "As raízes são 2 - √3 e 2 + √3, aproximadamente 0,268 e 3,732."
+            pergunta: "Qual é a soma das raízes de 2x² - 7x + 3 = 0?",
+            opcoes: [
+                "3",
+                "3,5",
+                "7"
+            ],
+            correta: 1,
+            explicacao: "A soma das raízes é -b/a. Logo, S = -(-7)/2 = 7/2 = 3,5."
+        },
+        {
+            pergunta: "Qual é o produto das raízes de 2x² - 7x + 3 = 0?",
+            opcoes: [
+                "3,5",
+                "2",
+                "1,5"
+            ],
+            correta: 2,
+            explicacao: "O produto das raízes é c/a. Logo, P = 3/2 = 1,5."
         }
     ]
+},
+
+
+    "Física": {
+        facil: [
+            {
+                pergunta: "Qual é a unidade de força no Sistema Internacional?",
+                opcoes: ["Joule", "Newton", "Watt"],
+                correta: 1,
+                explicacao: "A força é medida em Newton (N)."
+            }
+        ],
+        medio: [
+            {
+                pergunta: "Qual é a fórmula da velocidade média?",
+                opcoes: ["Distância / tempo", "Massa × volume", "Força / área"],
+                correta: 0,
+                explicacao: "A velocidade média é calculada dividindo a distância pelo tempo."
+            }
+        ],
+        dificil: [
+            {
+                pergunta: "Um corpo percorre 100 metros em 20 segundos. Qual é a velocidade média?",
+                opcoes: ["2 m/s", "5 m/s", "10 m/s"],
+                correta: 1,
+                explicacao: "v = 100 / 20 = 5 m/s."
+            }
+        ]
+    },
+
+    "Química": {
+        facil: [
+            {
+                pergunta: "Qual é o símbolo químico do oxigénio?",
+                opcoes: ["O", "Ox", "Og"],
+                correta: 0,
+                explicacao: "O símbolo químico do oxigénio é O."
+            }
+        ],
+        medio: [
+            {
+                pergunta: "Qual é o pH de uma solução neutra a 25 °C?",
+                opcoes: ["3", "7", "10"],
+                correta: 1,
+                explicacao: "Uma solução neutra apresenta pH igual a 7."
+            }
+        ],
+        dificil: [
+            {
+                pergunta: "Qual é a fórmula química da água?",
+                opcoes: ["CO₂", "H₂O", "O₂"],
+                correta: 1,
+                explicacao: "A água é formada por dois átomos de hidrogénio e um de oxigénio: H₂O."
+            }
+        ]
+    },
+
+    "Português": {
+        facil: [
+            {
+                pergunta: "Qual destas palavras é um substantivo?",
+                opcoes: ["Correr", "Bonito", "Casa"],
+                correta: 2,
+                explicacao: "Casa é um substantivo porque nomeia um ser ou objeto."
+            }
+        ],
+        medio: [
+            {
+                pergunta: "Qual é o plural de cidadão?",
+                opcoes: ["Cidadões", "Cidadãos", "Cidadães"],
+                correta: 1,
+                explicacao: "O plural correto de cidadão é cidadãos."
+            }
+        ],
+        dificil: [
+            {
+                pergunta: "Na frase 'O aluno estudou bastante', qual é o verbo?",
+                opcoes: ["Aluno", "Bastante", "Estudou"],
+                correta: 2,
+                explicacao: "Estudou é o verbo da frase."
+            }
+        ]
+    },
+
+    "Geografia": {
+        facil: [
+            {
+                pergunta: "Em que continente fica Moçambique?",
+                opcoes: ["Ásia", "África", "Europa"],
+                correta: 1,
+                explicacao: "Moçambique fica no continente africano."
+            }
+        ],
+        medio: [
+            {
+                pergunta: "Qual é a capital de Moçambique?",
+                opcoes: ["Beira", "Pemba", "Maputo"],
+                correta: 2,
+                explicacao: "A capital de Moçambique é Maputo."
+            }
+        ],
+        dificil: [
+            {
+                pergunta: "Qual é o oceano que banha a costa de Moçambique?",
+                opcoes: ["Atlântico", "Índico", "Pacífico"],
+                correta: 1,
+                explicacao: "Moçambique tem uma extensa costa banhada pelo oceano Índico."
+            }
+        ]
+    },
+
+    "Filosofia": {
+        facil: [
+            {
+                pergunta: "O que procura a Filosofia?",
+                opcoes: [
+                    "Questionar e compreender a realidade",
+                    "Apenas fazer cálculos",
+                    "Estudar somente os animais"
+                ],
+                correta: 0,
+                explicacao: "A Filosofia procura compreender a realidade através da reflexão e do pensamento crítico."
+            }
+        ],
+        medio: [
+            {
+                pergunta: "Quem é conhecido como um dos grandes filósofos da Grécia Antiga?",
+                opcoes: ["Sócrates", "Newton", "Darwin"],
+                correta: 0,
+                explicacao: "Sócrates foi um importante filósofo da Grécia Antiga."
+            }
+        ],
+        dificil: [
+            {
+                pergunta: "O que é pensamento crítico?",
+                opcoes: [
+                    "Aceitar tudo sem questionar",
+                    "Analisar ideias e argumentos",
+                    "Decorar palavras sem compreender"
+                ],
+                correta: 1,
+                explicacao: "Pensamento crítico significa analisar informações, razões e argumentos antes de chegar a uma conclusão."
+            }
+        ]
+    },
+
+    "Inglês": {
+        facil: [
+            {
+                pergunta: "O que significa 'Good morning'?",
+                opcoes: ["Boa noite", "Bom dia", "Boa tarde"],
+                correta: 1,
+                explicacao: "'Good morning' significa 'Bom dia'."
+            }
+        ],
+        medio: [
+            {
+                pergunta: "Qual é o passado do verbo 'go'?",
+                opcoes: ["Goed", "Going", "Went"],
+                correta: 2,
+                explicacao: "O passado simples de 'go' é 'went'."
+            }
+        ],
+        dificil: [
+            {
+                pergunta: "Escolhe a frase gramaticalmente correta.",
+                opcoes: [
+                    "She go to school.",
+                    "She goes to school.",
+                    "She going to school."
+                ],
+                correta: 1,
+                explicacao: "Na terceira pessoa do singular, no presente simples, usamos 'goes'."
+            }
+        ]
+    }
 };
 
+let exercicioAtual = null;
+let disciplinaAtual = "";
+let nivelAtual = "";
+let respondido = false;
+
+const pontuacoesEstudo = {};
+
 function abrirDisciplina() {
-    const disciplina = document.getElementById("disciplinaEstudo").value;
+    disciplinaAtual = document.getElementById("disciplinaEstudo").value;
+    nivelAtual = document.getElementById("nivelEstudo").value;
+
     const area = document.getElementById("conteudoEstudo");
 
-    if (!disciplina) {
+    if (!disciplinaAtual) {
         area.textContent = "Escolhe uma disciplina primeiro.";
         return;
     }
 
-    if (disciplina === "Matemática") {
-        area.innerHTML = `
-            <h3>📘 Matemática - 11.ª classe</h3>
-            <h4>Equações do 2.º grau</h4>
-            <p>Uma equação do 2.º grau tem a forma:</p>
-            <p><strong>ax² + bx + c = 0</strong></p>
-            <p>Escolhe o nível dos exercícios:</p>
+    const exercicios = bancoEstudos[disciplinaAtual][nivelAtual];
 
-            <select id="nivelMatematica">
-                <option value="facil">Fácil</option>
-                <option value="medio">Médio</option>
-                <option value="dificil">Difícil</option>
-            </select>
+    exercicioAtual = exercicios[
+        Math.floor(Math.random() * exercicios.length)
+    ];
 
-            <button onclick="novoExercicioMatematica()">
-                Começar exercícios
-            </button>
+    respondido = false;
 
-            <div id="areaExercicioMatematica"></div>
-            <p id="pontuacaoMatematica">Pontuação: ${pontuacaoMatematica}</p>
-        `;
-    } else {
-        area.textContent =
-            "Os conteúdos desta disciplina serão acrescentados em breve.";
+    if (pontuacoesEstudo[disciplinaAtual] === undefined) {
+        pontuacoesEstudo[disciplinaAtual] = 0;
     }
-}
 
-function novoExercicioMatematica() {
-    const nivel = document.getElementById("nivelMatematica").value;
-    const lista = exerciciosMatematica[nivel];
-    const indice = Math.floor(Math.random() * lista.length);
-
-    exercicioAtualMatematica = lista[indice];
-    exercicioRespondido = false;
-
-    document.getElementById("areaExercicioMatematica").innerHTML = `
-        <h4>Exercício - ${nivel}</h4>
-        <p>${exercicioAtualMatematica.pergunta}</p>
-
-        <label>Primeira raiz:</label>
-        <input type="number" step="any" id="raiz1">
-
-        <label>Segunda raiz:</label>
-        <input type="number" step="any" id="raiz2">
-
-        <button onclick="corrigirMatematica()">
-            Corrigir resposta
-        </button>
-
-        <div id="resultadoMatematica"></div>
-
-        <button onclick="novoExercicioMatematica()">
-            Próximo exercício
-        </button>
+    let html = `
+        <h3>📘 ${disciplinaAtual} - 11.ª classe</h3>
+        <h4>Nível: ${nivelAtual}</h4>
+        <p><strong>${exercicioAtual.pergunta}</strong></p>
     `;
+
+    exercicioAtual.opcoes.forEach((opcao, indice) => {
+        html += `
+            <label style="display:block; margin:10px 0;">
+                <input type="radio" name="respostaEstudo" value="${indice}">
+                ${opcao}
+            </label>
+        `;
+    });
+
+    html += `
+        <button onclick="corrigirEstudo()">Corrigir resposta</button>
+        <div id="resultadoEstudo"></div>
+        <p id="pontuacaoEstudo">
+            Pontuação: ${pontuacoesEstudo[disciplinaAtual]}
+        </p>
+    `;
+
+    area.innerHTML = html;
 }
 
-function corrigirMatematica() {
-    if (!exercicioAtualMatematica || exercicioRespondido) {
+function corrigirEstudo() {
+    const resultado = document.getElementById("resultadoEstudo");
+
+    if (respondido) {
+        resultado.textContent = "Este exercício já foi corrigido.";
         return;
     }
 
-    const campo1 = document.getElementById("raiz1");
-    const campo2 = document.getElementById("raiz2");
-    const resultado = document.getElementById("resultadoMatematica");
+    const escolha = document.querySelector(
+        'input[name="respostaEstudo"]:checked'
+    );
 
-    if (campo1.value === "" || campo2.value === "") {
-        resultado.textContent = "Preenche as duas respostas.";
+    if (!escolha) {
+        resultado.textContent = "Escolhe uma resposta primeiro.";
         return;
     }
 
-    const r1 = Number(campo1.value);
-    const r2 = Number(campo2.value);
-    const esperado1 = exercicioAtualMatematica.r1;
-    const esperado2 = exercicioAtualMatematica.r2;
-    const tolerancia = 0.02;
+    respondido = true;
 
-    const acertou =
-        (Math.abs(r1 - esperado1) <= tolerancia &&
-         Math.abs(r2 - esperado2) <= tolerancia) ||
-        (Math.abs(r1 - esperado2) <= tolerancia &&
-         Math.abs(r2 - esperado1) <= tolerancia);
+    const resposta = Number(escolha.value);
 
-    exercicioRespondido = true;
-
-    if (acertou) {
-        pontuacaoMatematica++;
+    if (resposta === exercicioAtual.correta) {
+        pontuacoesEstudo[disciplinaAtual]++;
         resultado.innerHTML = "<p>🎉 Muito bem! Resposta correta!</p>";
     } else {
-        resultado.innerHTML = "<p>Resposta incorreta. Continua a aprender!</p>";
+        resultado.innerHTML = "<p>Não foi desta vez. Continua a aprender!</p>";
     }
 
     resultado.innerHTML += `
         <p><strong>Explicação:</strong>
-        ${exercicioAtualMatematica.explicacao}</p>
-        <p>Resposta: ${esperado1.toFixed(3)} e ${esperado2.toFixed(3)}</p>
+        ${exercicioAtual.explicacao}</p>
+        <p><strong>Resposta correta:</strong>
+        ${exercicioAtual.opcoes[exercicioAtual.correta]}</p>
     `;
 
-    document.getElementById("pontuacaoMatematica").textContent =
-        "Pontuação: " + pontuacaoMatematica;
+    document.getElementById("pontuacaoEstudo").textContent =
+        "Pontuação: " + pontuacoesEstudo[disciplinaAtual];
 }
+</script>
 
-
-  </script>
 </body>
 </html>
