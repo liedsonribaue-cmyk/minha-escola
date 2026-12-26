@@ -4682,7 +4682,35 @@ function mostrarProgresso() {
 
     area.innerHTML = html;
 }
+// ===== NAVEGAÇÃO ENTRE PÁGINAS =====
+function abrirPagina(nome, botao) {
 
+    document.querySelectorAll(".pagina").forEach(function(p) {
+        p.classList.remove("ativa");
+    });
+
+    const paginas = {
+        inicio: ["pagina-inicio"],
+        estudar: ["pagina-estudar", "pagina-estudar-sala"],
+        agenda: ["pagina-agenda", "pagina-agenda-filtros"],
+        perfil: ["pagina-perfil"]
+    };
+
+    if (paginas[nome]) {
+        paginas[nome].forEach(function(id) {
+            const pagina = document.getElementById(id);
+            if (pagina) pagina.classList.add("ativa");
+        });
+    }
+
+    document.querySelectorAll(".navegacao button").forEach(function(b) {
+        b.classList.remove("ativo");
+    });
+
+    if (botao) botao.classList.add("ativo");
+
+    window.scrollTo(0, 0);
+  }
 function prepararPergunta() {
     const area = document.getElementById("conteudoEstudo");
 
