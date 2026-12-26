@@ -711,13 +711,51 @@ body {
     vertical-align: middle;
     accent-color: #1e4f91;
  } 
+  /* ===== NAVEGAÇÃO ENTRE PÁGINAS ===== */
+.navegacao {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 15px 0;
+    padding: 8px;
+    background: #102b50;
+    border-radius: 14px;
+}
+
+.navegacao button {
+    margin: 0;
+    padding: 12px 5px;
+    background: transparent;
+    color: white;
+    font-size: 13px;
+}
+
+.navegacao button.ativo {
+    background: #d6a943;
+    color: #102b50;
+    font-weight: bold;
+}
+
+.pagina {
+    display: none;
+}
+
+.pagina.ativa {
+    display: block;
+   }
 </style>
 </head>
 
 <body>
 
 <div class="app">
-
+<!-- NAVEGAÇÃO PRINCIPAL -->
+<nav class="navegacao">
+    <button class="ativo" onclick="abrirPagina('inicio', this)">🏠 Início</button>
+    <button onclick="abrirPagina('estudar', this)">📚 Estudar</button>
+    <button onclick="abrirPagina('agenda', this)">📅 Agenda</button>
+    <button onclick="abrirPagina('perfil', this)">👤 Perfil</button>
+</nav>
 <header class="cabecalho">
     <h1>📚 Minha Escola</h1>
     <p>Organiza os teus estudos. Alcança os teus objetivos.</p>
