@@ -756,6 +756,7 @@ body {
     <button onclick="abrirPagina('agenda', this)">📅 Agenda</button>
     <button onclick="abrirPagina('perfil', this)">👤 Perfil</button>
 </nav>
+  <div class="pagina ativa" id="pagina-inicio">
 <header class="cabecalho">
     <h1>📚 Minha Escola</h1>
     <p>Organiza os teus estudos. Alcança os teus objetivos.</p>
@@ -769,9 +770,10 @@ body {
         <strong>🎯 O teu sucesso começa com organização!</strong>
     </div>
 </div>
+</div>
 
 <!-- Perfil -->
-<div class="painel perfil-estudante">
+<div class="pagina" id="pagina-perfil">
     <h2>👤 Meu perfil</h2>
 
     <label for="nomeEstudante">Nome do estudante:</label>
@@ -791,7 +793,9 @@ body {
 
     <button onclick="guardarPerfil()">Guardar perfil</button>
 </div>
+</div>
 
+<div class="pagina" id="pagina-agenda">
 <!-- Adicionar tarefas -->
 <div class="painel">
     <h2>📝 Nova tarefa</h2>
@@ -980,6 +984,9 @@ body {
         Escolhe um dia para consultar as tarefas.
     </div>
 </div>
+  </div>
+
+<div class="pagina" id="pagina-estudar">
 <!-- Minhas Notas -->
 <div class="painel">
     <h2>📝 Minhas Notas</h2>
@@ -1065,7 +1072,8 @@ body {
 
     <div id="historicoMetas"></div>
 </div>
-
+</div>
+<div class="pagina" id="pagina-agenda-filtros">
 <!-- Filtros -->
 <div class="painel">
     <h2>📋 Minhas tarefas</h2>
@@ -1090,6 +1098,7 @@ body {
     <ul id="lista"></ul>
 </div>
 
+</div>
 </div>
 
 <script>
@@ -2866,7 +2875,7 @@ if ("serviceWorker" in navigator) {
 }
 </script>
   
-
+<div class="pagina" id="pagina-estudar-sala">
 <!-- SALA DE ESTUDOS - VERSÃO ATUALIZADA -->
 <div class="painel">
     <h2>📚 Sala de Estudos</h2>
@@ -4588,7 +4597,35 @@ function guardarPontuacoes() {
 function atualizarProgresso() {
     mostrarProgresso();
 }
+// ===== NAVEGAÇÃO ENTRE PÁGINAS =====
+function abrirPagina(nome, botao) {
 
+    document.querySelectorAll(".pagina").forEach(function(p) {
+        p.classList.remove("ativa");
+    });
+
+    const paginas = {
+        inicio: ["pagina-inicio"],
+        estudar: ["pagina-estudar", "pagina-estudar-sala"],
+        agenda: ["pagina-agenda"],
+        perfil: ["pagina-perfil"]
+    };
+
+    if (paginas[nome]) {
+        paginas[nome].forEach(function(id) {
+            const pagina = document.getElementById(id);
+            if (pagina) pagina.classList.add("ativa");
+        });
+    }
+
+    document.querySelectorAll(".navegacao button").forEach(function(b) {
+        b.classList.remove("ativo");
+    });
+
+    if (botao) botao.classList.add("ativo");
+
+    window.scrollTo(0, 0);
+}
 function mostrarProgresso() {
     const area = document.getElementById("progressoEstudo");
     if (!area) return;
@@ -4771,6 +4808,7 @@ function proximaPergunta() {
 
 mostrarProgresso();
 </script>
+</div>
 <!-- FIM DA SALA DE ESTUDOS -->
 
 
