@@ -1155,7 +1155,31 @@ function adicionarNota() {
     mostrarNotas();
     campoNota.value = "";
 }
+// ===== GUARDAR NOTA AUTOMÁTICA DO TESTE =====
+function guardarNotaTeste() {
 
+    if (!modoTeste || listaPerguntas.length === 0) {
+        return;
+    }
+
+    const trimestre = document.getElementById("trimestreNota").value;
+
+    const nota = Number(
+        ((acertosSessao / listaPerguntas.length) * 20).toFixed(1)
+    );
+
+    notas.push({
+        disciplina: disciplinaAtual,
+        nota: nota,
+        trimestre: trimestre
+    });
+
+    localStorage.setItem("notas", JSON.stringify(notas));
+
+    mostrarNotas();
+
+    return nota;
+}
 
 
 
@@ -4669,14 +4693,30 @@ function prepararPergunta() {
     const area = document.getElementById("conteudoEstudo");
 
     if (indicePergunta >= listaPerguntas.length) {
-        area.innerHTML = `
-            <h3>🎉 Atividade concluída!</h3>
-            <p>Acertaste ${acertosSessao} de ${listaPerguntas.length} perguntas.</p>
-            <p>Continua a praticar para melhorares os teus resultados!</p>
-            <button onclick="iniciarEstudo()">Praticar novamente</button>
-        `;
-        mostrarProgresso();
-        return;
+
+    let notaFinal = null;
+
+    if (modoTeste) {
+        notaFinal = guardarNotaTeste();
+    }
+
+    area.innerHTML = `
+        <h3>🎉 Atividade concluída!</h3>
+
+        <p>Acertaste ${acertosSessao} de ${listaPerguntas.length} perguntas.</p>
+
+        ${modoTeste ? `
+            <h2>Nota final: ${notaFinal} valores</h2>
+            <p>📚 Nota guardada automaticamente!</p>
+        ` : `
+            <p>Esta foi uma atividade de prática.</p>
+        `}
+
+        <button onclick="iniciarEstudo()">Praticar novamente</button>
+    `;
+
+    mostrarProgresso();
+    return;
     }
 
     exercicioAtual = listaPerguntas[indicePergunta];
