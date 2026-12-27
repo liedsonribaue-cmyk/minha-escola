@@ -4612,53 +4612,7 @@ function guardarPontuacoes() {
 function atualizarProgresso() {
     mostrarProgresso();
 }
-/* ===== MENU INFERIOR FIXO ===== */
-.navegacao {
-    position: fixed;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(876px, calc(100% - 24px));
-    box-sizing: border-box;
 
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
-
-    padding: 9px;
-    background: #102b50;
-    border-radius: 20px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
-
-    z-index: 9999;
-}
-
-.navegacao button {
-    margin: 0;
-    padding: 12px 3px;
-    background: transparent;
-    color: white;
-    font-size: 12px;
-    border-radius: 14px;
-}
-
-.navegacao button.ativo {
-    background: #d6a943;
-    color: #102b50;
-    font-weight: bold;
-}
-
-.pagina {
-    display: none;
-}
-
-.pagina.ativa {
-    display: block;
-}
-
-body {
-    padding-bottom: 100px;
-}
 function mostrarProgresso() {
     const area = document.getElementById("progressoEstudo");
     if (!area) return;
