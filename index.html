@@ -1030,8 +1030,11 @@ body {
             <div id="barraProgresso"></div>
         </div>
 
+        
+
         <p>Continua a estudar e a cumprir as tuas metas!</p>
     </div>
+</div>
 </div>
 
 <!-- Perfil -->
@@ -1054,7 +1057,6 @@ body {
     <input type="number" id="anoLetivo" placeholder="Ex.: 2026">
 
     <button onclick="guardarPerfil()">Guardar perfil</button>
-</div>
 </div>
 
 <div class="pagina" id="pagina-agenda">
@@ -4882,7 +4884,7 @@ function abrirPagina(nome, botao) {
 
     const paginas = {
         inicio: ["pagina-inicio"],
-        estudar: ["pagina-estudar", "pagina-estudar-sala"],
+        estudar: ["pagina-estudar-sala"],
         agenda: ["pagina-agenda", "pagina-agenda-filtros"],
         perfil: ["pagina-perfil"]
     };
@@ -4890,7 +4892,10 @@ function abrirPagina(nome, botao) {
     if (paginas[nome]) {
         paginas[nome].forEach(function(id) {
             const pagina = document.getElementById(id);
-            if (pagina) pagina.classList.add("ativa");
+
+            if (pagina) {
+                pagina.classList.add("ativa");
+            }
         });
     }
 
@@ -4898,10 +4903,12 @@ function abrirPagina(nome, botao) {
         b.classList.remove("ativo");
     });
 
-    if (botao) botao.classList.add("ativo");
+    if (botao) {
+        botao.classList.add("ativo");
+    }
 
     window.scrollTo(0, 0);
-  }
+}
 function prepararPergunta() {
     const area = document.getElementById("conteudoEstudo");
 
