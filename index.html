@@ -834,6 +834,125 @@ body {
     font-size: 13px;
     margin-bottom: 0;
 }
+  
+/* ===== RESUMO MODERNO ===== */
+.painel-resumo {
+    border-radius: 22px;
+    padding: 20px;
+    background: #ffffff;
+}
+
+.titulo-resumo h2 {
+    color: #102b50;
+    margin: 5px 0;
+}
+
+.titulo-resumo p {
+    color: #718096;
+    font-size: 13px;
+}
+
+.resumo-cartoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cartao-resumo {
+    padding: 15px 8px;
+    border-radius: 17px;
+    text-align: center;
+    background: #edf3fb;
+    border: 1px solid #dce6f2;
+}
+
+.cartao-resumo .icone {
+    font-size: 25px;
+}
+
+.cartao-resumo p {
+    font-size: 11px;
+    color: #52647a;
+    margin: 9px 0 5px;
+}
+
+.cartao-resumo h3 {
+    font-size: 25px;
+    color: #102b50;
+    margin: 0;
+}
+
+.cartao-concluidas {
+    background: #edf8f0;
+}
+
+.cartao-pendentes {
+    background: #fff7e8;
+}
+
+.progresso-moderno {
+    margin-top: 22px;
+    padding: 17px;
+    background: #f3f6fb;
+    border-radius: 17px;
+}
+
+.titulo-progresso {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.titulo-progresso h3 {
+    color: #102b50;
+    font-size: 15px;
+    margin: 0;
+}
+
+.titulo-progresso strong {
+    color: #b58a24;
+    font-size: 13px;
+}
+
+.barra-fundo {
+    height: 12px;
+    background: #dce4ef;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+#barraProgresso {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #1e4f91, #d6a943);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.progresso-moderno > p {
+    color: #718096;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 360px) {
+    .resumo-cartoes {
+        gap: 6px;
+    }
+
+    .cartao-resumo {
+        padding: 12px 4px;
+    }
+
+    .cartao-resumo p {
+        font-size: 10px;
+    }
+}
+
 </style>
 </head>
 
@@ -927,16 +1046,51 @@ body {
     <button onclick="adicionar()">Adicionar tarefa</button>
 </div>
 
-<!-- Resumo -->
-<div class="painel">
-    <h2>📊 Resumo dos estudos</h2>
+
+<!-- RESUMO DOS ESTUDOS -->
+<div class="painel painel-resumo">
+    <div class="titulo-resumo">
+        <div>
+            <span class="etiqueta-inicio">ACOMPANHAMENTO</span>
+            <h2>📊 Resumo dos estudos</h2>
+            <p>Acompanha a tua evolução escolar.</p>
+        </div>
+    </div>
 
     <div class="resumo-cartoes">
-        <div class="cartao-resumo">
+        <div class="cartao-resumo cartao-total">
             <span class="icone">📚</span>
             <p>Total de tarefas</p>
             <h3 id="total">0</h3>
         </div>
+
+        <div class="cartao-resumo cartao-concluidas">
+            <span class="icone">✅</span>
+            <p>Concluídas</p>
+            <h3 id="concluidas">0</h3>
+        </div>
+
+        <div class="cartao-resumo cartao-pendentes">
+            <span class="icone">⏳</span>
+            <p>Pendentes</p>
+            <h3 id="pendentes">0</h3>
+        </div>
+    </div>
+
+    <div class="progresso progresso-moderno">
+        <div class="titulo-progresso">
+            <h3>🎯 Meu progresso escolar</h3>
+            <strong id="percentagem">0% concluído</strong>
+        </div>
+
+        <div class="barra-fundo">
+            <div id="barraProgresso"></div>
+        </div>
+
+        <p>Continua a estudar e a cumprir as tuas metas!</p>
+    </div>
+</div>
+
 
         <div class="cartao-resumo">
             <span class="icone">✅</span>
