@@ -748,11 +748,11 @@ body {
 }
 
 .pagina {
-    display: none;
+    display: none !important;
 }
 
 .pagina.ativa {
-    display: block;
+    display: block !important;
 }
 
 body {
@@ -4884,7 +4884,7 @@ function abrirPagina(nome, botao) {
 
     const paginas = {
         inicio: ["pagina-inicio"],
-        estudar: ["pagina-estudar-sala"],
+        estudar: ["pagina-estudar", "pagina-estudar-sala"],
         agenda: ["pagina-agenda", "pagina-agenda-filtros"],
         perfil: ["pagina-perfil"]
     };
