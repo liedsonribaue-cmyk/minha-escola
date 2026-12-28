@@ -1030,10 +1030,7 @@ body {
             <div id="barraProgresso"></div>
         </div>
 
-        
-
-        <p>Continua a estudar e a cumprir as tuas metas!</p>
-    </div>
+        </div>
 </div>
 </div>
 
@@ -4877,10 +4874,12 @@ function mostrarProgresso() {
 // ===== NAVEGAÇÃO ENTRE PÁGINAS =====
 function abrirPagina(nome, botao) {
 
-    document.querySelectorAll(".pagina").forEach(function(p) {
-        p.classList.remove("ativa");
+    // Esconder todas as páginas
+    document.querySelectorAll(".pagina").forEach(function(pagina) {
+        pagina.classList.remove("ativa");
     });
 
+    // Páginas que devem aparecer
     const paginas = {
         inicio: ["pagina-inicio"],
         estudar: ["pagina-estudar-sala"],
@@ -4888,16 +4887,20 @@ function abrirPagina(nome, botao) {
         perfil: ["pagina-perfil"]
     };
 
+    // Mostrar a página selecionada
     if (paginas[nome]) {
         paginas[nome].forEach(function(id) {
             const pagina = document.getElementById(id);
 
             if (pagina) {
                 pagina.classList.add("ativa");
+            } else {
+                console.error("Página não encontrada:", id);
             }
         });
     }
 
+    // Atualizar botão ativo
     document.querySelectorAll(".navegacao button").forEach(function(b) {
         b.classList.remove("ativo");
     });
@@ -4907,7 +4910,7 @@ function abrirPagina(nome, botao) {
     }
 
     window.scrollTo(0, 0);
-}
+                     }
 function prepararPergunta() {
     const area = document.getElementById("conteudoEstudo");
 
