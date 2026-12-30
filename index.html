@@ -34,24 +34,26 @@ body {
 }
 
 .cabecalho {
-    background: linear-gradient(135deg, #102b50, #1e4f91);
+    background: linear-gradient(135deg, #0b1f3a, #102b50, #245b9e);
     color: white;
-    padding: 38px 22px;
-    border-radius: 22px;
+    padding: 42px 22px;
+    border-radius: 24px;
     margin-bottom: 25px;
     border-bottom: 5px solid #d6a943;
-    box-shadow: 0 8px 24px rgba(16,43,80,0.20);
+    box-shadow: 0 10px 28px rgba(16,43,80,0.25);
     text-align: center;
+    position: relative;
+    overflow: hidden;
 }
 
 .cabecalho h1 {
     margin: 0;
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 800;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.7px;
     text-align: center;
     color: #ffffff;
-    text-shadow: 0 2px 5px rgba(0,0,0,0.20);
+    text-shadow: 0 3px 8px rgba(0,0,0,0.25);
 }
 
 .cabecalho p {
@@ -61,7 +63,7 @@ body {
     line-height: 1.7;
     margin-top: 12px;
     margin-bottom: 0;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.4px;
 }
 
 h2, h3 {
@@ -78,19 +80,20 @@ h3 {
 }
 
 .boas-vindas {
-    background: linear-gradient(135deg, #dce9ff, #ffffff);
-    padding: 24px;
-    border-radius: 20px;
-    margin-bottom: 20px;
+    background: linear-gradient(135deg, #e5efff, #ffffff 65%, #fffaf0);
+    padding: 26px;
+    border-radius: 24px;
+    margin-bottom: 22px;
     border: 1px solid #d5e3fa;
-    border-left: 6px solid #2457a7;
-    box-shadow: 0 6px 18px rgba(36,87,167,0.10);
+    border-left: 6px solid #d6a943;
+    box-shadow: 0 9px 24px rgba(16,43,80,0.12);
 }
 
 .boas-vindas h2 {
-    color: #173f7a;
+    color: #102b50;
     margin-top: 0;
-    font-size: 23px;
+    font-size: 25px;
+    font-weight: 800;
 }
 
 .boas-vindas p {
@@ -100,12 +103,14 @@ h3 {
 }
 
 .mensagem-estudo {
-    background: white;
-    padding: 13px;
-    border-radius: 12px;
-    margin-top: 15px;
-    border: 1px solid #dbeafe;
+    background: linear-gradient(120deg, #ffffff, #f4f8ff);
+    padding: 16px;
+    border-radius: 16px;
+    margin-top: 17px;
+    border: 1px solid #dbe7f5;
+    border-left: 4px solid #d6a943;
     color: #2457a7;
+    box-shadow: 0 4px 12px rgba(16,43,80,0.06);
 }
 
 .painel {
@@ -202,23 +207,40 @@ button:active {
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
+.cartao-resumo {
+    background: linear-gradient(145deg, #ffffff, #edf3fc);
+    padding: 22px 8px;
+    border-radius: 22px;
+    border: 1px solid #dbe7f5;
+    border-bottom: 4px solid #d6a943;
+    box-shadow: 0 8px 22px rgba(16,43,80,0.13);
+    text-align: center;
+    min-width: 0;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.cartao-resumo:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 12px rgba(16,43,80,0.16);
+}
+
 .cartao-resumo .icone {
-    font-size: 30px;
+    font-size: 32px;
     display: block;
-    margin-bottom: 8px;
-    filter: drop-shadow(0 2px 2px rgba(16,43,80,0.12));
+    margin-bottom: 10px;
+    filter: drop-shadow(0 3px 3px rgba(16,43,80,0.15));
 }
 
 .cartao-resumo p {
     font-size: 12px;
     color: #475569;
-    font-weight: 600;
+    font-weight: 700;
     margin: 9px 0;
     line-height: 1.4;
 }
 
 .cartao-resumo h3 {
-    font-size: 27px;
+    font-size: 29px;
     color: #102b50;
     font-weight: 800;
     margin: 8px 0 4px;
@@ -240,29 +262,35 @@ button:active {
 
 .barra-fundo {
     width: 100%;
-    height: 22px;
-    background: #e2e8f0;
-    border-radius: 20px;
+    height: 24px;
+    background: #e8eef7;
+    border-radius: 30px;
     overflow: hidden;
     border: 1px solid #d5deeb;
-    box-shadow: inset 0 2px 4px rgba(16,43,80,0.08);
+    box-shadow: inset 0 3px 5px rgba(16,43,80,0.10);
 }
 
 #barraProgresso {
     width: 0%;
     height: 100%;
-    background: linear-gradient(90deg, #102b50, #3478c9, #d6a943);
-    border-radius: 20px;
-    transition: width 0.7s ease;
+    background: linear-gradient(
+        90deg,
+        #102b50,
+        #3478c9,
+        #d6a943
+    );
+    border-radius: 30px;
+    transition: width 0.8s ease;
+    box-shadow: 0 0 12px rgba(214,169,67,0.35);
 }
-  
+
 #percentagem {
     text-align: center;
     font-weight: 800;
-    font-size: 16px;
+    font-size: 17px;
     color: #102b50;
     margin-top: 14px;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.5px;
 }
   
 .notificacoes {
@@ -760,17 +788,23 @@ body {
 }
   /* ===== NOVO VISUAL DA PÁGINA INICIAL ===== */
 
+/* CABEÇALHO - VISUAL UNIFICADO */
 .cabecalho {
-    background: linear-gradient(135deg, #102b50, #1e4f91);
-    padding: 28px 20px;
-    border-radius: 22px;
+    background: linear-gradient(135deg, #0b1f3a, #102b50, #245b9e);
+    padding: 42px 22px;
+    border-radius: 24px;
     color: white;
-    box-shadow: 0 8px 25px rgba(16, 43, 80, 0.25);
+    border-bottom: 5px solid #d6a943;
+    box-shadow: 0 10px 28px rgba(16,43,80,0.25);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
 }
 
 .marca-escola {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 15px;
 }
 
@@ -778,74 +812,98 @@ body {
     font-size: 38px;
     background: rgba(255,255,255,0.12);
     padding: 12px;
-    border-radius: 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(214,169,67,0.4);
 }
 
 .cabecalho h1 {
     margin: 0;
-    font-size: 25px;
+    font-size: 30px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.7px;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.25);
 }
 
 .cabecalho p {
-    margin: 6px 0 0;
+    margin: 8px 0 0;
     color: #e3eaf5;
-    font-size: 13px;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 .boas-vindas {
+    background: linear-gradient(135deg, #e5efff, #ffffff 65%, #fffaf0);
+    padding: 26px;
+    border-radius: 24px;
     margin-top: 20px;
-    padding: 23px;
-    border-radius: 22px;
-    background: linear-gradient(145deg, #ffffff, #edf3fb);
-    border: 1px solid #d6a943;
-    box-shadow: 0 6px 20px rgba(16,43,80,0.08);
+    margin-bottom: 22px;
+    border: 1px solid #d5e3fa;
+    border-left: 6px solid #d6a943;
+    box-shadow: 0 9px 24px rgba(16,43,80,0.12);
 }
 
 .etiqueta-inicio {
-    color: #b58a24;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    margin-bottom: 12px;
+    display: inline-block;
+    color: #102b50;
+    background: linear-gradient(135deg, #fff4d6, #f8e5ae);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    border: 1px solid #d6a943;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 8px rgba(214,169,67,0.15);
 }
 
 .boas-vindas h2 {
     color: #102b50;
-    font-size: 23px;
-    margin-bottom: 10px;
+    font-size: 25px;
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 12px;
 }
 
 .subtitulo-inicio {
-    color: #52647a;
-    font-size: 14px;
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.7;
 }
 
 .mensagem-estudo {
-    margin-top: 20px;
+    background: linear-gradient(120deg, #ffffff, #f4f8ff);
     padding: 16px;
-    background: #102b50;
-    color: white;
     border-radius: 16px;
-    border-left: 5px solid #d6a943;
+    margin-top: 17px;
+    border: 1px solid #dbe7f5;
+    border-left: 4px solid #d6a943;
+    color: #2457a7;
+    box-shadow: 0 4px 12px rgba(16,43,80,0.06);
 }
 
 .mensagem-estudo p {
-    color: #e3eaf5;
-    font-size: 13px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
     margin-bottom: 0;
 }
   
 /* ===== RESUMO MODERNO ===== */
 .painel-resumo {
-    border-radius: 22px;
-    padding: 20px;
-    background: #ffffff;
+    border-radius: 24px;
+    padding: 22px;
+    background: linear-gradient(145deg, #ffffff, #f4f8ff);
+    border: 1px solid #dbe7f5;
+    box-shadow: 0 9px 24px rgba(16,43,80,0.10);
 }
 
-.titulo-resumo h2 {
-    color: #102b50;
-    margin: 5px 0;
-}
+  .titulo-resumo p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 5px;
+  }
 
 .titulo-resumo p {
     color: #718096;
@@ -855,8 +913,8 @@ body {
 .resumo-cartoes {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 20px;
+    gap: 12px;
+    margin-top: 22px;
 }
 
 .cartao-resumo {
@@ -892,10 +950,12 @@ body {
 }
 
 .progresso-moderno {
-    margin-top: 22px;
-    padding: 17px;
-    background: #f3f6fb;
-    border-radius: 17px;
+    margin-top: 24px;
+    padding: 20px;
+    background: linear-gradient(145deg, #f4f8ff, #ffffff);
+    border: 1px solid #dbe7f5;
+    border-radius: 20px;
+    box-shadow: 0 5px 14px rgba(16,43,80,0.07);
 }
 
 .titulo-progresso {
@@ -908,13 +968,15 @@ body {
 
 .titulo-progresso h3 {
     color: #102b50;
-    font-size: 15px;
+    font-size: 16px;
+    font-weight: 800;
     margin: 0;
 }
 
 .titulo-progresso strong {
-    color: #b58a24;
-    font-size: 13px;
+    color: #a77b13;
+    font-size: 15px;
+    font-weight: 800;
 }
 
 .barra-fundo {
@@ -934,8 +996,10 @@ body {
 }
 
 .progresso-moderno > p {
-    color: #718096;
-    font-size: 12px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 12px;
     margin-bottom: 0;
 }
 
