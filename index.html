@@ -76,7 +76,11 @@ h2 {
 }
 
 h3 {
-    font-size: 17px;
+    font-size: 18px;
+    color: #102b50;
+    font-weight: 800;
+    margin-top: 18px;
+    margin-bottom: 12px;
 }
 
 .boas-vindas {
@@ -143,43 +147,50 @@ h3 {
   }
 label {
     display: block;
-    font-weight: bold;
-    margin-top: 12px;
-    color: #334155;
+    font-weight: 800;
+    margin-top: 14px;
+    margin-bottom: 5px;
+    color: #102b50;
+    font-size: 14px;
+    letter-spacing: 0.2px;
 }
 
 input, select, textarea {
     width: 100%;
-    padding: 13px;
+    box-sizing: border-box;
+    padding: 14px;
     margin-top: 8px;
     margin-bottom: 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    background: white;
+    border: 1px solid #d5dfed;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #ffffff, #f5f8fd);
     font-size: 15px;
-    color: #334155;
+    color: #102b50;
+    box-shadow: 0 3px 8px rgba(16,43,80,0.05);
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input:focus, select:focus, textarea:focus {
     outline: none;
-    border-color: #3478c9;
-    box-shadow: 0 0 0 3px rgba(52,120,201,0.15);
+    border-color: #d6a943;
+    box-shadow: 0 0 0 3px rgba(214,169,67,0.16);
 }
 
 button {
-    padding: 11px 16px;
-    background: linear-gradient(135deg, #2457a7, #3478c9);
-    color: white;
-    border: none;
-    border-radius: 10px;
+    padding: 12px 18px;
+    background: linear-gradient(135deg, #102b50, #3478c9);
+    color: #ffffff;
+    border: 1px solid rgba(214,169,67,0.45);
+    border-radius: 13px;
     cursor: pointer;
-    font-weight: bold;
-    box-shadow: 0 3px 7px rgba(0,0,0,0.12);
-    transition: 0.2s;
+    font-weight: 800;
+    box-shadow: 0 5px 12px rgba(16,43,80,0.16);
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 button:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
+    box-shadow: 0 2px 6px rgba(16,43,80,0.12);
 }
 
 .botoes-tarefa {
@@ -455,20 +466,26 @@ button:active {
 
 .dias-semana span {
     font-weight: 800;
-    padding: 10px 0;
+    padding: 11px 0;
     color: #102b50;
     font-size: 12px;
     text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .dia {
     padding: 12px 2px;
-    background: #f1f5fb;
-    border: 1px solid #e2e8f0;
-    border-radius: 11px;
+    background: linear-gradient(145deg, #ffffff, #edf3fc);
+    border: 1px solid #dbe7f5;
+    border-radius: 13px;
     cursor: pointer;
-    font-weight: 600;
-    transition: background 0.2s, transform 0.2s;
+    font-weight: 700;
+    color: #102b50;
+    box-shadow: 0 3px 8px rgba(16,43,80,0.06);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.dia:active {
+    transform: scale(0.94);
 }
 
 .dia.hoje {
@@ -499,19 +516,21 @@ button:active {
 
 .grafico-disciplina p {
     color: #102b50;
-    font-weight: 700;
+    font-weight: 800;
     font-size: 14px;
-    margin-top: 18px;
-    margin-bottom: 8px;
+    margin-top: 20px;
+    margin-bottom: 9px;
+    letter-spacing: 0.3px;
 }
 
 .grafico-fundo, .progresso-fundo {
     width: 100%;
-    height: 17px;
-    background: #e2eaf5;
+    height: 18px;
+    background: linear-gradient(145deg, #e8eef7, #f5f8fc);
     border-radius: 20px;
     overflow: hidden;
     border: 1px solid #d5dfed;
+    box-shadow: inset 0 2px 4px rgba(16,43,80,0.08);
 }
 
 .grafico-fundo div {
@@ -538,21 +557,32 @@ button:active {
     text-align: center;
 }
 .progresso-item {
-    background: #f8fafc;
-    padding: 12px;
-    margin-bottom: 12px;
-    border-radius: 10px;
+    background: linear-gradient(145deg, #ffffff, #f1f6fd);
+    padding: 16px;
+    margin-bottom: 14px;
+    border-radius: 16px;
+    border: 1px solid #dbe7f5;
+    border-left: 4px solid #d6a943;
+    box-shadow: 0 4px 12px rgba(16,43,80,0.07);
 }
 
 .progresso-preenchido {
     height: 100%;
-    background: #22c55e;
+    background: linear-gradient(90deg, #102b50, #3478c9, #d6a943);
     border-radius: 20px;
+    transition: width 0.6s ease;
 }
 
 #tarefasDoDia {
-    margin-top: 15px;
-    line-height: 1.7;
+    margin-top: 18px;
+    line-height: 1.8;
+    color: #334155;
+    font-size: 14px;
+    padding: 15px;
+    background: linear-gradient(145deg, #ffffff, #f4f8ff);
+    border: 1px solid #dbe7f5;
+    border-left: 4px solid #d6a943;
+    border-radius: 14px;
 }
 
 @media (max-width: 600px) {
@@ -611,8 +641,9 @@ button:active {
     }
 
     .dia {
-        padding: 9px 1px;
-        font-size: 13px;
+    padding: 11px 1px;
+    font-size: 13px;
+    border-radius: 11px;
     }
 }
  
@@ -1020,7 +1051,110 @@ body {
         font-size: 10px;
     }
 }
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d6a943, #3478c9, transparent);
+    margin: 24px 0;
+    border-radius: 10px;
+}
+  #progressoEstudo {
+    margin-top: 15px;
+    padding: 16px;
+    background: linear-gradient(145deg, #ffffff, #f1f6fd);
+    border: 1px solid #dbe7f5;
+    border-left: 4px solid #d6a943;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(16,43,80,0.07);
+    color: #334155;
+    line-height: 1.7;
+  }
+  #conteudoEstudo {
+    margin-top: 20px;
+    padding: 18px;
+    background: linear-gradient(145deg, #ffffff, #f1f6fd);
+    border: 1px solid #dbe7f5;
+    border-top: 4px solid #d6a943;
+    border-radius: 18px;
+    box-shadow: 0 6px 16px rgba(16,43,80,0.09);
+    color: #334155;
+    line-height: 1.7;
+}
 
+#conteudoEstudo h3 {
+    color: #102b50;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+#conteudoEstudo h4 {
+    color: #a77b13;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+#conteudoEstudo p {
+    color: #475569;
+    line-height: 1.7;
+}
+  #conteudoEstudo label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    margin: 10px 0;
+    background: #f4f8ff;
+    border: 1px solid #dbe7f5;
+    border-radius: 13px;
+    color: #102b50;
+    font-weight: 600;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+#conteudoEstudo label:active {
+    background: #fff4d6;
+    border-color: #d6a943;
+}
+
+#conteudoEstudo input[type="radio"] {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #2457a7;
+  }
+  #resultadoEstudo {
+    margin-top: 16px;
+    padding: 14px;
+    background: linear-gradient(145deg, #ffffff, #fffaf0);
+    border: 1px solid #ead9a8;
+    border-left: 4px solid #d6a943;
+    border-radius: 14px;
+    color: #102b50;
+    line-height: 1.7;
+    font-weight: 600;
+  }
+  #conteudoEstudo p:last-of-type {
+    margin-top: 18px;
+    padding: 12px;
+    background: #edf3fc;
+    border-radius: 12px;
+    border-left: 4px solid #3478c9;
+    color: #102b50;
+    font-weight: 800;
+  }
+  #conteudoEstudo button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+#conteudoEstudo button:active {
+    transform: scale(0.97);
+}
 </style>
 </head>
 
