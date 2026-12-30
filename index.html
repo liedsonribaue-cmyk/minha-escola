@@ -372,36 +372,40 @@ button:active {
 }
 
 #lista li button {
-    padding: 10px 14px;
+    padding: 11px 15px;
     font-size: 13px;
-    box-shadow: none;
-    border-radius: 10px;
-    transition: transform 0.2s, opacity 0.2s;
+    font-weight: 700;
+    border-radius: 12px;
+    border: 1px solid rgba(16,43,80,0.10);
+    box-shadow: 0 3px 8px rgba(16,43,80,0.08);
+    transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
 }
 
 #lista li button:active {
     transform: scale(0.96);
     opacity: 0.85;
+    box-shadow: none;
 }
 
 .feito {
     text-decoration: line-through;
-    color: gray;
+    color: #94a3b8;
+    opacity: 0.75;
 }
 
 .prioridade-alta {
-    color: red;
-    font-weight: bold;
+    color: #c0392b;
+    font-weight: 800;
 }
 
 .prioridade-media {
-    color: #d97706;
-    font-weight: bold;
+    color: #b58a24;
+    font-weight: 800;
 }
 
 .prioridade-baixa {
-    color: green;
-    font-weight: bold;
+    color: #287a50;
+    font-weight: 800;
 }
 
 .calendario {
